@@ -1,0 +1,5 @@
+nav:
+  - overview.md
+  - background.md
+  - deep_generative_models.md
+  - ...
