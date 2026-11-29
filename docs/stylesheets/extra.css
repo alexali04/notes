@@ -193,3 +193,6 @@ body.nav-hidden .md-sidebar--primary {
 }
 
 .center { display: block; margin: 0 auto; }
+/* Colored prose text, matching the \red / \blu math macros: **ELBO**{.red} */
+.md-typeset .red { color: #E5534B; }
+.md-typeset .blu { color: #4A9EFF; }
