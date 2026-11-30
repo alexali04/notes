@@ -159,10 +159,13 @@ body.nav-hidden .md-sidebar--primary {
   display: none;
 }
 
+body.toc-hidden .md-sidebar--secondary {
+  display: none;
+}
+
 .nav-toggle {
   position: fixed;
-  left: 0.4rem;
-  bottom: 0.8rem;
+  top: 3rem; /* just below the 2.4rem header */
   z-index: 10;
   padding: 0.3rem 0.5rem;
   border: none;
@@ -173,9 +176,17 @@ body.nav-hidden .md-sidebar--primary {
   font-size: 0.7rem;
 }
 
-/* drawer already exists on small screens */
+.nav-toggle--left  { left: 0.4rem; }
+.nav-toggle--right { right: 0.4rem; }
+
+/* left nav moves into the drawer on small screens */
 @media screen and (max-width: 76.1875em) {
-  .nav-toggle { display: none; }
+  .nav-toggle--left { display: none; }
+}
+
+/* right TOC is already hidden on narrower screens */
+@media screen and (max-width: 59.9844em) {
+  .nav-toggle--right { display: none; }
 }
 
 /* Numbered TOC (right sidebar) */

@@ -4,7 +4,7 @@ window.MathJax = {
     packages: { "[+]": ["color"] },
     inlineMath: [["$", "$"], ["\\(", "\\)"]],
     displayMath: [["$$", "$$"], ["\\[", "\\]"]],
-    tags: "none",
+    tags: "all",
     macros: {
       argmin: "\\operatorname*{arg\\,min}",
       argmax: "\\operatorname*{arg\\,max}",
