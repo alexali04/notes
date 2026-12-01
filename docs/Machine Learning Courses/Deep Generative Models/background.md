@@ -1,6 +1,18 @@
-# Background Knowledge
+# 1 - Background
 
 [TOC]
+
+## Overview
+
+These are my notes from self-studying [CSE6243, "Advanced Topics in Machine Learning"](https://bo-dai.github.io/CSE6243-fall2024/logistics/). There are $4$ modules in the course but we focus on just $3$.
+
+- Background: Convex Optimization, Sampling, Bayesian Inference
+
+- Deep Generative Models: EBMs, Score Matching, VAE, Diffusion, GAN, Normalizing Flows
+
+- Representation Learning: Contrastive Learning
+
+There's an additional module on reinforcement learning but we will skip this in favor of a more focused Deep RL course later.
 
 ## Optimization
 

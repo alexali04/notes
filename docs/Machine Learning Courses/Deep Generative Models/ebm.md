@@ -1,4 +1,4 @@
-# Energy Based Models
+# 2.1 - EBMs
 
 [TOC]
 

@@ -1,4 +1,4 @@
-# Normalizing Flows
+# 2.4 - Normalizing Flows
 
 [TOC]
 

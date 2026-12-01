@@ -1,4 +1,4 @@
-# Diffusion Models
+# 2.3 - Diffusion
 
 [TOC]
 

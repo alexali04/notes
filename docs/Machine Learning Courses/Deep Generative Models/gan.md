@@ -1,4 +1,4 @@
-# Generative Adversarial Networks
+# 2.5 - GANs
 
 [TOC]
 

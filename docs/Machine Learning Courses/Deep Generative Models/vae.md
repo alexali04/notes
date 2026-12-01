@@ -1,4 +1,4 @@
-# Variational Autoencoder
+# 2.2 - VAE
 
 [TOC]
 

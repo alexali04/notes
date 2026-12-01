@@ -1,9 +1,8 @@
 nav:
-  - overview.md
   - background.md
   - ebm.md
   - vae.md
   - diffusion.md
   - nf.md
   - gan.md
-  - ...
+  - rep_learning.md
