@@ -10,9 +10,11 @@ Generative modeling is difficult due to the normalizing constant $Z_{\theta}$. P
 
 - Normalizing flows perform a sequence of transformations on some base distribution to eventually match the data distribution. They require each transformation to be invertible and have a cheap / easily-computable Jacobian in order to get exact likelihoods.
 
-- Score matching learns the score function $\nabla_{\theta} \log p_{\theta}(x)$ which avoids computing the normalizing constant altogether.
+- Score matching learns the score function $\nabla_{x} \log p_{\theta}(x)$ which avoids computing the normalizing constant altogether.
 
 - GANs train a generator directly against the critic and avoid likelihoods altogether.
+
+- VAEs, Diffusion optimize a lower-bound on the log-likelihood (ELBO)
 
 **Energy Based Models** most directly illustrate the core problem of the normalizing constant so they form a natural starting point in studying deep generative models.
 

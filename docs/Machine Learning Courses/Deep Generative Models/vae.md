@@ -4,7 +4,7 @@
 
 ## VAE
 
-We now move from EBMs to VAEs or **Variational Autoencoders**. VAEs are the most straightforward example of **latent variable generative models**. VAEs, Diffusion Models, Normalizing Flows, and GANs can all be viewed as different ways of doing generative modeling with latent variables. Each of these models sample some noisy latent $z$ and convert it into realistic data $x$.
+We now move from EBMs to VAEs or **Variational Autoencoders**. VAEs are the most straightforward example of **latent variable generative models**. VAEs, Diffusion Models, Normalizing Flows, and GANs can all be viewed as different ways of doing generative modeling with latent variables. All of these models sample some noisy latent $z$ and convert it into realistic data $x$.
 
 ### AutoEncoder
 
