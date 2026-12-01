@@ -598,12 +598,287 @@ Thus, we present the algorithms for training / sampling from these *Gaussian dif
     4. $\quad x_{t - 1} = \mu_{\theta}(x_t, t) + \sigma_t z$.
     5. return $x_0$.
 
+## Normalizing Flows
 
+### Change of Variables
 
+Ref: calculus 5th edition James Stewart
 
+Consider evaluating the integral $\int 2x \sqrt{1 + x^2} dx$. A typical solution is to perform a change of variables, $u = 1 + x^2$. Then, $\frac{du}{dx} = 2x$ and
 
+$$
+\int \sqrt{1 + x^2} \ 2x \ dx = \int \sqrt{u} \ du = \frac{2}{3} u^{3 / 2} + C = \frac{2}{3} (1 + x^2)^{3 / 2}
+$$
 
-## Normalizing Flows / GANs
+This is called the substitution rule. Where $x = g(u)$, we can write:
+
+$$
+\int f(x) dx = \int f(g(u)) g'(u) du
+$$
+
+Observe that $g'(u) = \frac{dx}{du}$.
+
+Ref: https://math.stackexchange.com/questions/267267/intuitive-proof-of-multivariable-changing-of-variables-formula-jacobian-withou
+
+Consider integrating some function $f(x, y)$ over some region $R$. Intuitively, we chop up $R$ into many small boxes of area $dx \cdot dy$, evaluate the function at a point within the box and multiply it by the area of the box. This is a standard Riemann sum.
+
+$$
+\sum_{b \in \text{Boxes}} f(x, y) \ \text{Area}(b)
+$$
+
+In doing a change of variables, we set $x = x(u, v), y = y(u, v)$. Let this transformation be called $G$. We chop the $uv$-plane into boxes and then consider how those boxes change under $G$.
+
+Consider a single box defined as $(u, v) + (du, dv)$. This has corners $(u, v)$, $(u + du, v)$ and $(u, v + dv)$. Consider mapping each corner with $G$. $G(u, v) = (x, y)$. Crucially, the vectors $du, dv$ when transformed by $G$ are:
+
+$$
+\begin{aligned}
+G : du &\to du \left ( \frac{\partial x}{\partial u}, \frac{\partial y}{\partial u}   \right ) \\
+G : dv &\to dv \left ( \frac{\partial x}{\partial v}, \frac{\partial y}{\partial v}   \right ) \\
+G(u + du, v) &\approx (x, y) + du \left ( \frac{\partial x}{\partial u}, \frac{\partial y}{\partial u}   \right ) \\
+G(u, v + dv) &\approx (x, y) + dv \left ( \frac{\partial x}{\partial v}, \frac{\partial y}{\partial v}   \right )
+\end{aligned}
+$$
+
+Subtracting $(x, y)$, the two edges of the transformed box are then $\left (du \left ( \frac{\partial x}{\partial u}, \frac{\partial y}{\partial u}   \right ), dv \left ( \frac{\partial x}{\partial v}, \frac{\partial y}{\partial v}   \right ) \right )$. To clarify, here $du, dv$ are just widths. Lining up these column vectors and taking its determinant, we get:
+
+$$
+\left | \frac{\partial x}{\partial u} \frac{\partial y}{\partial v} - \frac{\partial y}{\partial u} \frac{\partial x}{\partial v} \right | \ du \ dv
+$$
+
+More generally, if $T: (u_1, \dots, u_n) \mapsto (x_1(u_1, \dots, u_n), \dots, x_n(u_1, \dots, u_n))$, then define the **Jacobian** as the matrix of partial derivatives where $J_{ij} = \frac{\partial x_j}{\partial u_i}$. Then, $| \det J |$ is the volume *scaling factor*. $| \det J | du_1 \dots du_n$ gives the new box's area. So generally,
+
+$$
+\int_R f(x) \ dx_1 \ dx_2 \dots dx_n = \int_S f(T(u)) \left | \det \frac{\partial (x_1, \dots, x_n)}{\partial (u_1, \dots, u_n)} \right | \ du_1 \ du_2 \dots du_n
+$$
+
+![](../../images/change_of_vars.png)
+
+### Flows
+
+Ref: https://lilianweng.github.io/posts/2018-10-13-flow-models/
+
+**Normalizing Flows** are built off of the change of variables theorem. The big idea is to successively change a basic probability distributions by invertible transformations into a more complex one.
+
+Consider a random variable $z \sim \pi(z)$. We construct a new random variable using a one-to-one function $f$ where $x = f(z)$. $f$ is invertible so $z = f^{-1}(x)$. How do we infer the probability density function $p(x)$?
+
+Since $f$ is one-to-one, the probability is preserved. However, probability *density* is about probability per unit volume and the volume does change under $f$. So generally,
+
+$$
+p(x) = \pi(z) \left | \det \frac{dz}{dx} \right | = \pi(f^{-1}(x)) \left | \det \frac{df^{-1}}{dx}  \right |
+$$
+
+Normalizing Flows transform a simple distribution into a complex one by applying invertible transformation functions.
+
+!!! quote "Important: Analogy"
+    Consider sand on a sticky rubber sheet. Stretchingt the sheet moves every grain of sand alongside its patch so each patch keeps the same amount of sand. But a patch which is stretched to twice its area has half the sand per unit area.
+
+![](../../images/nf.png)
+
+Generally:
+
+$$
+\begin{aligned}
+z_{i - 1} &\sim p_{i - 1}(z_{i - 1}) \\
+z_i &= f_i(z_{i - 1}) \\
+p_i(z_i) &= p_{i - 1}(f_i^{-1}(z_i)) \left | \det \frac{d f_i^{-1}}{dz_i} \right |
+\end{aligned}
+$$
+
+Let's convert this to be in terms of $z_i$.
+
+$$
+\begin{aligned}
+p_i(z_i) &= p_{i - 1}(f_i^{-1}(z_i)) \left | \det \frac{d f_i^{-1}}{dz_i} \right | \\
+&= p_{i - 1}(z_{i - 1}) \left | \det \left (\frac{d f_i}{dz_i} \right )^{-1} \right | \\
+&= p_{i - 1}(z_{i - 1}) \left | \det \frac{d f_i}{dz_i} \right |^{-1} \\
+\log p_i(z_i) &= \log p_{i - 1}(z_{i - 1}) - \log \left | \det \frac{d f_i}{dz_i} \right |
+\end{aligned}
+$$
+
+The manipulation of inverse signs in the derivative and Jacobian respectively use the *inverse function theorem* which states (under regularity conditions):
+
+$$
+(f^{-1})' f(a) = f'(a)^{-1}
+$$
+
+and the determinant inverse,
+
+$$
+\det (M^{-1}) = (\det M)^{-1}
+$$
+
+Let's unroll the recurrence:
+
+$$
+\begin{aligned}
+\log p(x) = \log \pi_K(z_K) &= \log \pi_{K - 1}(z_{K - 1}) - \log \left | \det \frac{d f_K}{dz_{K - 1}} \right | \\
+&= \log \pi_{K - 2}(z_{K - 2}) - \log \left | \det \frac{d f_{K - 1}}{dz_{K - 2}} \right |   - \log \left | \det \frac{d f_K}{dz_{K - 1}} \right | \\
+&\vdots \\
+&= \log \pi_0(z_0) - \sum_{i = 1}^K \log \left | \det \frac{d fi}{dz_{i - 1}} \right |
+\end{aligned}
+$$
+
+Generally, $f_i$ has two properties - it's easily invertible and the Jacobian determinant is easy to compute. Thanks to NF, we have a tractable expression for the NLL so training is just MLE.
+
+### RealNVP
+
+https://arxiv.org/pdf/1605.08803
+
+The **RealNVP** is the classic example of how to actually construct a Flow-based model. In each function $f: x \to y$, an *affine coupling layer*, the input dimension is split into two.
+
+- The first $d$ dimensions stay the same.
+
+- The $d + 1$ to $D$ dimensions undergo "scale-and-shift":
+
+$$
+y_{1:d} = x_{1:d}
+$$
+
+$$
+y_{d + 1:D} = x_{d + 1:D} \odot \exp(s(x_{1:d})) + t(x_{1:d})
+$$
+
+where $s, t$ are *scale* and *translation* functions mapping $\R^d \mapsto \R^{D - d}$. This is easily invertible:
+
+$$
+x_{d + 1:D} = (y_{d + 1:D} - t_{y_{1:d}}) \odot \exp(-s(y_{1:d}))
+$$
+
+Crucially, inverting $f$ doesn't require inverting $s$ or $t$ so they can be expressive as you want (i.e. a DNN).
+
+The Jacobian is also easy to compute:
+
+$$
+J = \begin{bmatrix}
+I & 0 \\
+\frac{\partial y_{d + 1:D}}{\partial x_{1:d}} & \text{diag}(\exp(s(x_{1:d})))
+\end{bmatrix}
+$$
+
+The determinant is just:
+
+$$
+\det J = \prod_{j = 1}^{D - d} \exp(s(x_{1:d}))_j = \exp \left (\sum_{j = 1}^{D - d} s(x_{1:d})_j \right )
+$$
+
+We need to leave the first half of the dimensions (channels) unchanged in order to a) have a tractable inverse and b) making the determinant cheap. RealNVP alternates which dimensions each layer attends to so eventually, all layers are transformed.
+
+## GANs
+
+Ref: https://lilianweng.github.io/posts/2017-08-20-gan/
+
+### Zero-Sum Game
+
+**Generative Adversarial Networks** or GANs are inspired by game theory. Two models, a generator and a discriminator. These models compete with one another while making each other stronger.
+
+!!! info "Definition: Jensen-Shannon Divergence"
+    The **Jensen-Shannon Divergence** is a measure of similarity between two probability distributions, bounded by $[0, 1]$. This is symmetric and smooth.
+
+    $$
+    D_{\text{JS}}(p \mid \mid q) = \frac{1}{2} D_{\text{KL}} \left (
+        p \mid \mid \frac{p + q}{2}
+    \right ) + \frac{1}{2} D_{\text{KL}} \left ( q \mid \mid \frac{p + q}{2} \right )
+    $$
+
+GANs consist of a discriminator $D$ which estimates the probability of a given sample coming from the real dataset. It's like a critic. A generator $G$ otuputs synthetic samples given a noise variable input $z$, trained to capture the real data distribution.
+
+Let $p_z$ be the data distribution over noise input $z$. Let $p_g$ be the generator's distribution over data points $x$ and $p_r$ be the data distribution over real samples $x$.
+
+We want to ensure that the discriminator $D$'s decisions over real data is accurate by maximizing $\E_{x \sim p_r(x)}[ \log D(x)]$. When given a fakek sample $G(z), z \sim p_z(z)$, the discriminator should output a probability $D(G(z))$ close to $0$ by maximizing $\E_{z \sim p_z(z)} [\log(1 - D(G(z)))]$. The generator is trained to minimize that same quantity. In combining both aspects, $D$ and $G$ are playing a **minimax game**.
+
+We have the loss function:
+
+$$
+\begin{aligned}
+\min_G \max_D L(D, G) &= \E_{x \sim p_r(x)}[\log D(x)] + \E_{z \sim p_z(x)}[\log(1 - D(G(z)))] \\
+&= \E_{x \sim p_r(x)}[\log D(x)] + \E_{z \sim p_g(x)}[\log(1 - D(x))]
+\end{aligned}
+$$
+
+$\E_{x \sim p_r(x)}[\log D(x)]$ has no impact on $G$ during updates via gradient descent.
+
+### Training Instability
+
+We skip over some details about the optimal values for $D(x)$ and the loss function. GANs are infamously unstable - some reasons include:
+
+- Each model updates its cost independently without respect to the other player in the game. Generally, these models are seeking Nash equilibrium.
+
+- Since $p_r, p_g$ likely rest on low-dimensional manifolds within the ambient space, they almost certainly have disjoint supports which means we can find a discriminator that perfectly separates real and fake samples.
+
+- When the discriminator is too strong, we are guarnateed that $D(x) = 1$ for all $x \in p_r$ and $D(x) = 0$ for all $x \in p_g$. Then, the loss $L$ falls to $0$ and we recieve no gradient to update the loss. If the discriminator is bad, the generator doesn't have accurate feedback. If the discriminator is too good, the gradient of the loss functions drops to $\epsilon$ and the learning slows down.
+
+- Mode collapse: the generator may collapse to a setting where it produces the same outputs. The generator is only really learning to trick the discriminator, not to represent the data distribution.
+
+- Hard to evaluate - GANs don't have a natural evaluation metric to tell us when to stop training.
+
+Ref: https://proceedings.neurips.cc/paper_files/paper/2016/file/8a3363abe792db2d8761d6403605aeb7-Paper.pdf
+
+Ref: https://arxiv.org/pdf/1701.04862
+
+The two above papers propose a set of solutions:
+
+1. Feature Matching - optimize the discriminator to check if the generator's outputs matche expected statistics of the real samples.
+
+2. Minibatch Discrimination - approximate the closeness between each pair of samples $c(x_i, x_j)$ and get the summary of one data point by summing up closeness against other samples in the same batch, $o(x_i) = \sum_j c(x_i, x_j)$. $o(x_i)$ is explicitly added to the input of the model.
+
+3. Historical Averaging - Essentially just EMA on model weights.
+
+4. One-sided label smoothing - instead of providing $0, 1$ labels, use softened values like $0.9$ and $0.1$.
+
+5. Virtual Batch Normalization - each data sample is normalized based on a reference batch of data, chosen once and staying the same throughout training.
+
+6. Add continuous noise to the input of the discriminator $D$, solving the disjoint manifold support problem.
+
+7. Use the Wasserstein metric instead of JS-Divergence.
+
+Wasserstein distance can be preferable to KL / JS-Divergence because it still provides a meaningful representation of distance even when two distributions have disjoint support. I leave out the details for now - but even WGAN still suffers from vanishing gradients and unstable training.
+
+### GANs, EBMs
+
+GANs compute $\min_q \max_f J(q, f)$. EBMs estimate $\max_f \E_p[\log p(x)]$. This is equivalent to:
+
+$$
+\max_f \E_p[f(x)] - \E_p[\log Z(f)]
+$$
+
+Since $Z(f) = \int \exp(f(x)) dx$, it doesn't depend on $p$ and we can remove it from the expectation integral. So:
+
+$$
+\max_f \E_p[f(x)] - \E_p[\log Z(f)] = \max_f \E_p[f(x)] - \log Z(f)
+$$
+
+We can re-write:
+
+$$
+\log Z(f) = \log \int \exp(f(x)) dx = \log \int \frac{\exp(f(x))}{q(x)} q(x) dx
+$$
+
+We apply Jensen's inequality. In this case, it is an equality since the distribution $q$ which maximizes the quantity is tight with the log normalizing constant (just let $q = p$, the EBM distribution).
+
+$$
+= \max_q \int q(x) \log \frac{\exp(f(x))}{q(x)} dx
+$$
+
+$$
+= \max_q \int q(x) [f(x) - \log q(x)] dx
+$$
+
+$$
+= \max_q \E_q[f(x)] + H(q)
+$$
+
+Then, the original objective becomes:
+
+$$
+\max_f \E_p[f(x)] - \left (\max_q \E_q[f(x)] + H(q) \right )
+$$
+
+$$
+= \max_f \min_q \E_p[f(x)] - \E_q[f(x)] - H(q)
+$$
+
+This is the objective function of a GAN with an entropy term called entropy regularization. Intuitively, the model and the data are playing a minimax game with the (negative) energy landscape described by $f$. $f$ wants to assign high energy to the data ($p$) and low energy to synthetic model samples ($q$). $q$ is trying to put its samples where $f$ is high.
+
 
 
 ## Appendix
