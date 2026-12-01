@@ -602,7 +602,7 @@ Thus, we present the algorithms for training / sampling from these *Gaussian dif
 
 ### Change of Variables
 
-Ref: calculus 5th edition James Stewart
+Reference: Calculus (5th edition) by James Stewart[^stewart2003].
 
 Consider evaluating the integral $\int 2x \sqrt{1 + x^2} dx$. A typical solution is to perform a change of variables, $u = 1 + x^2$. Then, $\frac{du}{dx} = 2x$ and
 
@@ -618,7 +618,7 @@ $$
 
 Observe that $g'(u) = \frac{dx}{du}$.
 
-Ref: https://math.stackexchange.com/questions/267267/intuitive-proof-of-multivariable-changing-of-variables-formula-jacobian-withou
+Reference: Intuitive proof of multivariable changing of variables formula (Math Stack Exchange)[^mse267267].
 
 Consider integrating some function $f(x, y)$ over some region $R$. Intuitively, we chop up $R$ into many small boxes of area $dx \cdot dy$, evaluate the function at a point within the box and multiply it by the area of the box. This is a standard Riemann sum.
 
@@ -655,7 +655,7 @@ $$
 
 ### Flows
 
-Ref: https://lilianweng.github.io/posts/2018-10-13-flow-models/
+Reference: Flow-based Deep Generative Models by Lilian Weng (Lil'Log)[^weng2018flow].
 
 **Normalizing Flows** are built off of the change of variables theorem. The big idea is to successively change a basic probability distributions by invertible transformations into a more complex one.
 
@@ -722,7 +722,7 @@ Generally, $f_i$ has two properties - it's easily invertible and the Jacobian de
 
 ### RealNVP
 
-https://arxiv.org/pdf/1605.08803
+Reference: Density Estimation using Real NVP by Dinh, Sohl-Dickstein & Bengio[^dinh2016].
 
 The **RealNVP** is the classic example of how to actually construct a Flow-based model. In each function $f: x \to y$, an *affine coupling layer*, the input dimension is split into two.
 
@@ -765,7 +765,7 @@ We need to leave the first half of the dimensions (channels) unchanged in order 
 
 ## GANs
 
-Ref: https://lilianweng.github.io/posts/2017-08-20-gan/
+Reference: From GAN to WGAN by Lilian Weng (Lil'Log)[^weng2017gan].
 
 ### Zero-Sum Game
 
@@ -811,11 +811,9 @@ We skip over some details about the optimal values for $D(x)$ and the loss funct
 
 - Hard to evaluate - GANs don't have a natural evaluation metric to tell us when to stop training.
 
-Ref: https://proceedings.neurips.cc/paper_files/paper/2016/file/8a3363abe792db2d8761d6403605aeb7-Paper.pdf
+References: Improved Techniques for Training GANs by Salimans et al.[^salimans2016] and Towards Principled Methods for Training Generative Adversarial Networks by Arjovsky & Bottou[^arjovsky2017].
 
-Ref: https://arxiv.org/pdf/1701.04862
-
-The two above papers propose a set of solutions:
+These two papers propose a set of solutions:
 
 1. Feature Matching - optimize the discriminator to check if the generator's outputs matche expected statistics of the real samples.
 
@@ -1040,4 +1038,63 @@ https://maurocamaraescudero.netlify.app/post/variational-auto-encoders-and-the-e
       journal={lilianweng.github.io},
       year={2021},
       url={https://lilianweng.github.io/posts/2021-07-11-diffusion-models/},
+    }
+
+[^stewart2003]: @book{stewart2003calculus,
+      title={Calculus},
+      author={James Stewart},
+      edition={5th},
+      publisher={Brooks/Cole},
+      year={2003},
+    }
+
+[^mse267267]: @misc{mse267267,
+      title={Intuitive proof of multivariable changing of variables formula (Jacobian) without using mapping and/or measure theory?},
+      howpublished={Mathematics Stack Exchange},
+      url={https://math.stackexchange.com/questions/267267},
+    }
+
+[^weng2018flow]: @article{weng2018flow,
+      title={Flow-based Deep Generative Models},
+      author={Lilian Weng},
+      journal={lilianweng.github.io},
+      year={2018},
+      url={https://lilianweng.github.io/posts/2018-10-13-flow-models/},
+    }
+
+[^dinh2016]: @misc{dinh2016realnvp,
+      title={Density estimation using Real NVP},
+      author={Laurent Dinh and Jascha Sohl-Dickstein and Samy Bengio},
+      year={2016},
+      eprint={1605.08803},
+      archivePrefix={arXiv},
+      url={https://arxiv.org/abs/1605.08803},
+    }
+
+[^weng2017gan]: @article{weng2017gan,
+      title={From GAN to WGAN},
+      author={Lilian Weng},
+      journal={lilianweng.github.io},
+      year={2017},
+      url={https://lilianweng.github.io/posts/2017-08-20-gan/},
+    }
+
+[^salimans2016]: @inproceedings{salimans2016improved,
+      title={Improved Techniques for Training GANs},
+      author={Tim Salimans and Ian Goodfellow and Wojciech Zaremba and Vicki Cheung and Alec Radford and Xi Chen},
+      booktitle={Advances in Neural Information Processing Systems},
+      volume={29},
+      year={2016},
+      eprint={1606.03498},
+      archivePrefix={arXiv},
+      url={https://arxiv.org/abs/1606.03498},
+    }
+
+[^arjovsky2017]: @misc{arjovsky2017principled,
+      title={Towards Principled Methods for Training Generative Adversarial Networks},
+      author={Martin Arjovsky and L{\'e}on Bottou},
+      year={2017},
+      eprint={1701.04862},
+      archivePrefix={arXiv},
+      url={https://arxiv.org/abs/1701.04862},
     }
