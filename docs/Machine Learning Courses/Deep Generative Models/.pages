@@ -1,5 +1,9 @@
 nav:
   - overview.md
   - background.md
-  - deep_generative_models.md
+  - ebm.md
+  - vae.md
+  - diffusion.md
+  - nf.md
+  - gan.md
   - ...
