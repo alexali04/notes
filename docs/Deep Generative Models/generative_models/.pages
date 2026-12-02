@@ -1,0 +1,8 @@
+title: 2 - Generative Models
+nav:
+  - ebm.md
+  - vae.md
+  - diffusion.md
+  - nf.md
+  - gan.md
+  - ...

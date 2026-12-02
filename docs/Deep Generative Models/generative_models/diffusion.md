@@ -29,7 +29,7 @@ Reference: Understanding Diffusion Models: A Unified Perspective by Calvin Luo[^
 
 **Hierarchical Variational Autoencoders** generalize VAEs to multiple hierarchies over latent variables. We focus on the special case where each transition down the hierarchy is Markovian, the **Markovian Hierarchical Variational Autoencoder**.
 
-![](../images/mhvae.png)
+![](../../images/mhvae.png)
 
 Mathematically,
 
@@ -69,7 +69,7 @@ $$
 
 - The Gaussian parameters of the encoders compose such that the distribution of the latent at final timestep $T$ is a standard Gaussian
 
-![](../images/vdm.png)
+![](../../images/vdm.png)
 
 !!! quote "Important: VAE vs Diffusion"
     Previously, in the VAE section, the encoder (approximating the posterior) was shown to be incredibly important. With a fixed decoder parameter setting $\theta$, we needed to learn the encoder in order to get stable likelihood estimates. However, diffusion models fix the encoder. How can this work?
