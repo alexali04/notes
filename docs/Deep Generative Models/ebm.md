@@ -231,7 +231,7 @@ Generally, score-based generative modeliing faces two major obstacles.
 
 2. In regions of low data density, score matching is too low sample to estimate the score accurately. This means that Langevin dynamics (which we use to sample from the model, like in the EBM section) may not be able to traverse low-density regions to go from one mode to another.
 
-![](../../images/low_sample_score.png){ .center width="400" }
+![](../images/low_sample_score.png){ .center width="400" }
 
 **Noise Conditional Score Networks** find that perturbing the data with random Gaussian noise makes the data distribution easier to model. It means the perturbed data distribution isn't confined to the low-dimensional manifold making score-estimation well-defined. Gaussian noise also fills the low-density regions. By using multiple levels of noise, NCSN achieves a sequence of noise-perturbed distributions which converge to the true data distribution.
 
@@ -262,7 +262,7 @@ Generally, score-based generative modeliing faces two major obstacles.
 
 In the loss derived in DSM, the network was trained such that the *score of the network* matched the score of the single noise-perturbed distribution. Generally, EBMs produce a scalar $E_{\theta}(x)$ and the score is derived from a backwards pass. NCSNs directly output a $d$-dimensional vector and are parameterized to directly predict the score of the noise-perturbed distribution.
 
-![alt text](../../images/annealed_langevin.png){ .center width="400" }
+![alt text](../images/annealed_langevin.png){ .center width="400" }
 
 The idea of progressively de-noising will be revisited soon. These models are known as **diffusion models**.
 

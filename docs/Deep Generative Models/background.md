@@ -75,7 +75,7 @@ The second condition - pick any point. Look at the gradient of $f$ evaluated at 
 
 Recall that we say a set is convex if the line segment between any two points $x, y \in \Omega$ lies within $\Omega$.
 
-![](../../images/convex_set.png)
+![](../images/convex_set.png)
 
 In the right set, you can draw a chord which goes outside the set so the set is not convex.
 
@@ -108,7 +108,7 @@ Linear fractions preserve convexity.
 
 Unions however do not preserve convexity.
 
-![](../../images/union.png)
+![](../images/union.png)
 
 ### Convexity Conditions
 
@@ -121,7 +121,7 @@ Unions however do not preserve convexity.
 
 $f(x) \geq f(y) + \nabla f(y)^T (x - y)$ is just saying that a convex function is bounded below by its tangent line (while it is bounded above by its secant line) as the RHS is the first-order Taylor approximation of $f$ around $y$ evaluated at $x$.
 
-![](../../images/secant_tangent.png){ .center }
+![](../images/secant_tangent.png){ .center }
 
 !!! quote "Proof"
     Suppose $x_0 = tx + (1 - t)y$. We know that $f(x) \geq f(x_0) + \nabla f(x_0)^T (x - x_0)$ and $f(y) \geq f(x_0) + \nabla f(x_0)^T (y - x_0)$. WTS $f$ is convex.
@@ -208,7 +208,7 @@ Jensen's Inequality is an incredibly useful inequality.
 
 If $f$ is linear, clearly, the two would be identical. However, since $f$ is convex, it *pulls* upwards meaning that the average of the outputs is greater than the output of the average.
 
-![](../../images/jensen.png){ .center }
+![](../images/jensen.png){ .center }
 
 !!! quote "Proof"
     Jensen's inequality is the generalization of convexity to convex combinations. We proceed via induction.

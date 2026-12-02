@@ -55,7 +55,7 @@ $$
 \int_R f(x) \ dx_1 \ dx_2 \dots dx_n = \int_S f(T(u)) \left | \det \frac{\partial (x_1, \dots, x_n)}{\partial (u_1, \dots, u_n)} \right | \ du_1 \ du_2 \dots du_n
 $$
 
-![](../../images/change_of_vars.png)
+![](../images/change_of_vars.png)
 
 ### Flows
 
@@ -76,7 +76,7 @@ Normalizing Flows transform a simple distribution into a complex one by applying
 !!! quote "Important: Analogy"
     Consider sand on a sticky rubber sheet. Stretchingt the sheet moves every grain of sand alongside its patch so each patch keeps the same amount of sand. But a patch which is stretched to twice its area has half the sand per unit area.
 
-![](../../images/nf.png)
+![](../images/nf.png)
 
 Generally:
 
