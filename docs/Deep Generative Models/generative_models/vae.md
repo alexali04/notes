@@ -1,4 +1,4 @@
-# 2.2 - VAE
+# VAE
 
 [TOC]
 
@@ -114,25 +114,25 @@ $$
 
 By minimizing the loss, we are maximizing a lower bound on the log-likelihood.
 
-### Reparameterization
+### Reparameterization Trick
 
-The ELBO involves expectations which involve sampling $z \sim q_{\phi}(z \mid x)$. In this form, we cannot backpropagate to compute gradients. We use the reparameterization trick. Suppose $z \sim q_{\phi}(z \mid x_i) = \mathcal{N}(z; \mu_i, \sigma^2_i I)$. We can set $z = \mu + \sigma \odot \mathcal{N}(0, I)$.
+The ELBO involves expectations which involve sampling $z \sim q_{\phi}(z \mid x)$. In this form, we cannot backpropagate to compute gradients. We use the reparameterization trick. Suppose $z \sim q_{\phi}(z \mid x_i) = \mathcal{N}(z; \mu_i, \sigma^2_i I)$. We can set $z = \mu + \sigma \odot \mathcal{N}(0, I)$. The two are equivalent but in the latter form, we can backpropagate through the parameterized mean and variance of a distribution.
 
 We directly set the encoder to output two $d$-dimensional vectors, corresponding to the mean $\mu_{\phi}$ and the diagonal covariance $\log \sigma_{\phi}$.
 
-### Summary
+!!! quote "Important: Variational Bound on MLE"
+    In order to do MLE, we needed to estimate the likelihood $p_{\theta}(x)$ which would've required marginalizing over all latents $z$. This integral is analytically intractable and hard to estimate via sampling - $z$'s sampled from the prior are very unlikely to produce the observed $x$ so our likelihood estimate of $p_{\theta}(x)$ is very high variance. We need to do importance sampling and choose an appropriate proposal distribution. Ideally, we would like to sample from the posterior but that requires knowing the likelihood $p_{\theta}(x)$ in the first place.
 
-In short, in order to do MLE, we needed to estimate the likelihood $p_{\theta}(x)$ which would've required marginalizing over all latents $z$. This integral is analytically intractable and hard to estimate via sampling - $z$'s sampled from the prior are very unlikely to produce the observed $x$ so our likelihood estimate of $p_{\theta}(x)$ is very high variance. We need to do importance sampling and choose an appropriate proposal distribution. Ideally, we would like to sample from the posterior but that requires knowing the likelihood $p_{\theta}(x)$ in the first place.
+    Instead, we can optimize the reverse KL-divergence between a learned posterior and the actual posterior. After isolating inaccessible terms, we end up with a regularized reconstruction objective which jointly trains both the encoder and decoder at the same time (minimizing an upper bound (NELBO) on the NLL). The result is a generative model which is able to produce realistic samples starting with latents sampled from the prior.
 
-Instead, we can optimize the reverse KL-divergence between a learned posterior and the actual posterior. After isolating inaccessible terms, we end up with a regularized reconstruction objective which jointly trains both the encoder and decoder at the same time (minimizing an upper bound (NELBO) on the NLL). The result is a generative model which is able to produce realistic samples starting with latents sampled from the prior.
-
-## Appendix
-
-### VAE and EM
+### Expectation-Maximization
 
 https://maurocamaraescudero.netlify.app/post/variational-auto-encoders-and-the-expectation-maximization-algorithm/
 
-### Citations
+## VQ-VAE
+
+https://arxiv.org/pdf/1711.00937
+
 
 [^kingma2013]: @misc{kingma2013autoencodingvariationalbayes,
       title={Auto-Encoding Variational Bayes},

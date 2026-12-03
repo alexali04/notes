@@ -1,4 +1,6 @@
 title: 1 - Introduction
 nav:
-  - background.md
-  - ...
+  - overview.md
+  - optimization.md
+  - exp_family.md
+  - sampling.md

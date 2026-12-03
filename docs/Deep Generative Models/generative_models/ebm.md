@@ -1,4 +1,4 @@
-# 2.1 - EBMs
+# EBMs
 
 [TOC]
 
@@ -90,7 +90,7 @@ However, they have several disadvantages. They're hard to sample from (MCMC), ha
 
 We return to the paper and present how train your EBM. Specifically, we can do maximum likelihood training with MCMC sampling, Score Matching, and Noise Contrastive Estimation. We begin with MCMC.
 
-MLE proceeds like $\E_{x \sim p_{\text{data}}(x)}[ \log p_{\theta}(x)]$. Maximizing likelihood is equivalent to minimizing KL-divergence between $p_{\text{data}}(x)$ and $p_{\theta}(x)$ - **why?**{.red}:
+MLE proceeds like $\E_{x \sim p_{\text{data}}(x)}[ \log p_{\theta}(x)]$. Maximizing likelihood is equivalent to minimizing KL-divergence between $p_{\text{data}}(x)$ and $p_{\theta}(x)$ (intuitively, when the KL-Divergence is $0$, $p_{\theta}$ exactly matches $p_{\text{data}}$):
 
 $$
 - \E_{x \sim p_{\text{data}}(x)}[ \log p_{\theta}(x)] = D_{\text{KL}}(p_{\text{data}}(x) \mid \mid p_{\theta}(x)) - \E_{x \sim p_{\text{data}}(x)}[\log p_{\text{data}}(x)]
@@ -324,7 +324,6 @@ $$
 
 with a constant $C$ omitted. The left-term is the squared norm of the gradient of the energy w.r.t. $x$.
 
-### Citations
 
 [^song2021]: @misc{song2021trainenergybasedmodels,
       title={How to Train Your Energy-Based Models},

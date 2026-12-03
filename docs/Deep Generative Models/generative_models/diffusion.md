@@ -1,29 +1,10 @@
-# 2.3 - Diffusion
+# Diffusion
 
 [TOC]
 
-## Diffusion
-
 Diffusion models are similar to VAEs but factorize their generation into many smaller denoising steps.
 
-### ELBO - Jensen
-
-We show an alternative derivation of the ELBO term via Jensen's inequality (since $\log$ is concave).
-
-$$
-\begin{aligned}
-\log p(x) &= \log \int p(x, z) dz \\
-&= \log \int \frac{p(x, z) q_{\phi}(z \mid x)}{q_{\phi}(z \mid x)} dz \\
-&= \log \E_{q_{\phi}(z \mid x)} \left [
-\frac{p(x, z)}{q_{\phi}(z \mid x)}
-\right ] \\
-&\geq \E_{q_{\phi}(z \mid x)} \left [ \log
-\frac{p(x, z)}{q_{\phi}(z \mid x)}
-\right ]
-\end{aligned}
-$$
-
-### MHVAE
+## Variational Diffusion Models
 
 Reference: Understanding Diffusion Models: A Unified Perspective by Calvin Luo[^luo2022].
 
@@ -59,8 +40,6 @@ $$
 \label{eq:elbo_latents}
 $$
 
-### VDM / DDPM
-
 **Variational Diffusion Models** can be thought of as MHVAE with three restrictions:
 
 - The latent dimension is equivalent to the data dimension.
@@ -77,6 +56,8 @@ $$
     VAEs do one-step generation (going from $z$ to $x$ in one step) so the true posterior $p_{\theta}(z \mid x)$ is very complicated. Diffusions break generation into many simple steps. In fixing the encoder as a Gaussian, each reverse step is close to Gaussian so the learned decoder can almost exactly reverse the encoder step. When it does, the model's posterior matches the fixed encoder and the ELBO is a good estimate of $\log p_{\theta}(x)$.
 
     In short, VAE fits an encoder to the decoder but diffusion models fit the decoder to the encoder (made tractable by factoring generation).
+
+## DDPM
 
 We now review the mathematics for *DDPM* from Denoising Diffusion Probabilistic Models by Ho, Jain & Abbeel[^ho2020]. See also What are Diffusion Models? by Lilian Weng (Lil'Log)[^weng2021].
 
@@ -121,7 +102,7 @@ $$
     q(x_t \mid x_0) = \mathcal{N}(x_t; \sqrt{\bar{\alpha}_t} x_0, (1 - \bar{\alpha}_t) I)
     $$
 
-#### DDPM Training, Sampling
+### Training, Sampling
 
 We now go through the fairly thorough (from scratch) break-down of how train a DDPM using the variational bound on the NLL. Then, we will show the training algorithm.
 
@@ -228,13 +209,35 @@ Thus, we present the algorithms for training / sampling from these *Gaussian dif
     4. $\quad x_{t - 1} = \mu_{\theta}(x_t, t) + \sigma_t z$.
     5. return $x_0$.
 
+### Equivalence to Score Matching
+
+
+
+
+
+For a more complete treatment of diffusion models, check out [x].
+
+
 ## Appendix
 
-### More Diffusion Math
+### ELBO - Jensen
+
+We show an alternative derivation of the ELBO term via Jensen's inequality (since $\log$ is concave).
+
+$$
+\begin{aligned}
+\log p(x) &= \log \int p(x, z) dz \\
+&= \log \int \frac{p(x, z) q_{\phi}(z \mid x)}{q_{\phi}(z \mid x)} dz \\
+&= \log \E_{q_{\phi}(z \mid x)} \left [
+\frac{p(x, z)}{q_{\phi}(z \mid x)}
+\right ] \\
+&\geq \E_{q_{\phi}(z \mid x)} \left [ \log
+\frac{p(x, z)}{q_{\phi}(z \mid x)}
+\right ]
+\end{aligned}
+$$
 
 ### Gaussian $q(x_{t - 1} \mid x_t, x_0)$
-
-### Citations
 
 
 [^luo2022]: @misc{luo2022understandingdiffusionmodelsunified,

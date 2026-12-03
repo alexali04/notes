@@ -1,4 +1,4 @@
-# 2.4 - Normalizing Flows
+# Normalizing Flows
 
 [TOC]
 
@@ -168,9 +168,6 @@ $$
 We need to leave the first half of the dimensions (channels) unchanged in order to a) have a tractable inverse and b) making the determinant cheap. RealNVP alternates which dimensions each layer attends to so eventually, all layers are transformed.
 
 
-## Appendix
-
-### Citations
 
 [^stewart2003]: @book{stewart2003calculus,
       title={Calculus},

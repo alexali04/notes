@@ -1,4 +1,4 @@
-# 2.5 - GANs
+# GANs
 
 [TOC]
 
@@ -116,9 +116,6 @@ $$
 
 This is the objective function of a GAN with an entropy term called entropy regularization. Intuitively, the model and the data are playing a minimax game with the (negative) energy landscape described by $f$. $f$ wants to assign high energy to the data ($p$) and low energy to synthetic model samples ($q$). $q$ is trying to put its samples where $f$ is high.
 
-## Appendix
-
-### Citations
 
 [^weng2017gan]: @article{weng2017gan,
       title={From GAN to WGAN},

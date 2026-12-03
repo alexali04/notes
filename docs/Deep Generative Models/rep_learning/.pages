@@ -1,4 +1,6 @@
 title: 3 - Representation Learning
 nav:
   - rep_learning.md
+  - pretext_tasks.md
+  - info_max.md
   - ...
