@@ -1,4 +1,4 @@
 nav:
-  - lambda_calculus
-  - haskell
+  - lambda_calculus.md
+  - haskell.md
   - ...
