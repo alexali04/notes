@@ -3,4 +3,6 @@ nav:
   - rep_learning.md
   - pretext_tasks.md
   - info_max.md
+  - teacher_student.md
+  - contrastive.md
   - ...
