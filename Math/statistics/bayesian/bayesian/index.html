@@ -1,0 +1,4874 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://alexali04.github.io/notes/Math/statistics/bayesian/bayesian/">
+      
+      
+        <link rel="prev" href="../../TODO/">
+      
+      
+        <link rel="next" href="../introduction/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Model Construction and Statistical Inference - Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#model-construction-and-statistical-inference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Notes" class="md-header__button md-logo" aria-label="Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Model Construction and Statistical Inference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Notes" class="md-nav__button md-logo" aria-label="Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computer Science
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Computer Science
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theoretical Computer Science
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Theoretical Computer Science
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Computer%20Science/Theoretical%20Computer%20Science/lambda_calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lambda Calculus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Computer%20Science/Theoretical%20Computer%20Science/haskell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Haskell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Generative Models
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep Generative Models
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_1" id="__nav_3_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 - Introduction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1 - Introduction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/intro/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/intro/optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convex Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/intro/exp_family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Density Parameterization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/intro/sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_2" id="__nav_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 - Generative Models
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2 - Generative Models
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/generative_models/ebm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EBMs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/generative_models/vae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VAE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/generative_models/diffusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diffusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/generative_models/nf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalizing Flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/generative_models/gan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GANs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_3" id="__nav_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 - Representation Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3 - Representation Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/rep_learning/rep_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/rep_learning/pretext_tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretext Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/rep_learning/info_max/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Information Maximization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/rep_learning/teacher_student/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teacher-Student Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Generative%20Models/rep_learning/contrastive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contrastive Representation Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Learning Alchemy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep Learning Alchemy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Deep%20Learning/Deep%20Learning%20Alchemy/dl_alchemy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Learning Alchemy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Math
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstract Algebra
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Abstract Algebra
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Abstract_Algebra/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Abstract_Algebra/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 - Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Abstract_Algebra/symmetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 - Symmetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Abstract_Algebra/advanced_linalg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Linear Algebra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Abstract_Algebra/exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercises
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Information Geometry
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Information Geometry
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Information_Geometry/fim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fisher Information Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear Algebra
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linear Algebra
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Linear_Algebra/qr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QR Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Linear_Algebra/subspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamental Subspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastic Calculus
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stochastic Calculus
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Stochastic_Calculus/1_ito/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - Itô Integral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Stochastic_Calculus/2_calc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 - New Calculus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../probability/distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TODO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_7_2" id="__nav_4_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_7_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bayesian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Construction and Statistical Inference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Construction and Statistical Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bayesian-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bayesian Inference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marginal-likelihood" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marginal Likelihood
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#predictive-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predictive Distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model_construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Construction and Statistical Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7_3" id="__nav_4_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/hypothesis_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypothesis Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/point_estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/random_samples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Samples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/useful_formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Useful Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7_4" id="__nav_4_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Info theory
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Info theory
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info_theory/deviation_hypothesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Deviations, Hypothesis Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info_theory/entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entropy, Mutual Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info_theory/sdt_asymptotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical decision theory, Classical Asymptotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../misc/delta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gated Delta-Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../misc/jepa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JEPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../misc/typicality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding Typicality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bayesian-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bayesian Inference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marginal-likelihood" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Marginal Likelihood
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#predictive-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predictive Distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+    <div class="page-dates">
+      Created <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 15, 2026 01:01:17 UTC">2026-12-15</span>
+        · Updated <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 15, 2026 01:01:17 UTC">2026-12-15</span>
+    </div>
+  
+  
+                  
+
+
+
+<h1 id="model-construction-and-statistical-inference">Model Construction and Statistical Inference<a class="headerlink" href="#model-construction-and-statistical-inference" title="Permanent link">&para;</a></h1>
+<p>Often times machine learning is treating as a grab-bag of seemingly
+unrelated techniques: supervised learning, unsupervised learning,
+dimensionality reduction, etc. The differences between these techniques
+are trivial from a probabilistic perspective. Our approach for all of
+these problems is very simple. We begin with some dataset <span class="arithmatex">\(\mathcal{D}\)</span>.</p>
+<p>This dataset may be comprised of input-output pairs. For example, we may
+have <span class="arithmatex">\(\mathcal{D} = \{(x_i, y_i)\}_{i = 1}^N\)</span>. This called supervised
+learning.</p>
+<p>This dataset can also just be comprised of single data points, i.e.
+<span class="arithmatex">\(\mathcal{D} = \{x_i\}_{i = 1}^N\)</span>. The problem of finding the
+probability distribution which generated <span class="arithmatex">\(\mathcal{D}\)</span> is called density
+estimation. This is an example of unsupervised learning but is only
+trivially different from supervised learning when this probabilistic
+approach is taken.</p>
+<p>In each scenario, we begin by assuming a <em>causal story</em> for how our data
+was generated by specifying an <strong>observation model</strong>. In Bayes Rule, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    p(\theta \mid \mathcal{D}) = \frac{p(\mathcal{D} \mid \theta) p(\theta)}{p(\mathcal{D})}
+\end{equation}\]</div>
+<p>Here <span class="arithmatex">\(\theta\)</span> (occasionally written as <span class="arithmatex">\(a, w\)</span>) are the parameters of our
+observation model. For example, if we assume a linear observation model,
+we have: $<span class="arithmatex">\(\begin{equation}
+    y_i = a x_i + \epsilon_x
+\end{equation}\)</span>$</p>
+<p>where <span class="arithmatex">\(\epsilon_x\)</span> is some irreducible noise term.</p>
+<p>The process of inferring parameters like <span class="arithmatex">\(\theta\)</span> is called . This can
+be done by finding the joint distribution, <span class="arithmatex">\(p(D, \theta)\)</span>. Once we have
+the joint distribution, through the sum and product rules, we can
+recover the marginal and conditional distribution. $<span class="arithmatex">\(\begin{equation}
+p(D) = \int p(D \mid \theta) p(\theta) d\theta
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+p(D \mid \theta) = \frac{p(D, \theta)}{p(\theta)}
+\end{equation}\)</span>$</p>
+<p>Bayesian inference allows us to faithfully represent our uncertainty
+over the parameters <span class="arithmatex">\(\theta\)</span>. Even if we find a point estimate
+<span class="arithmatex">\(\hat{\theta}\)</span> which maximizes the likelihood of the data given
+<span class="arithmatex">\(\theta\)</span>, i.e. <span class="arithmatex">\(p(\mathcal{D} \mid \theta)\)</span>, given a limited amount of
+data, we still have uncertainty over the true value of <span class="arithmatex">\(\theta\)</span>.</p>
+<h2 id="mle">MLE<a class="headerlink" href="#mle" title="Permanent link">&para;</a></h2>
+<p><strong>MLE</strong> or <strong>Maximum Likelihood Estimation</strong> is a procedure for
+inferring the parameters of some model.</p>
+<p>Let <span class="arithmatex">\(\mathcal{D} = \{(x_i, y_i)\}_{i = 1}^n\)</span>. We begin by specifying an
+observation model that relates <span class="arithmatex">\(y_i\)</span> and <span class="arithmatex">\(x_i\)</span> through some function
+<span class="arithmatex">\(f(x, a) = ax\)</span>.</p>
+<p>::: centeredboxgreen
+<strong>Model Classes</strong></p>
+<p>The observation model is generally a - specific models within this model
+class are specified by some parameter value <span class="arithmatex">\(\theta\)</span>. We always assume
+that the ground truth is an element of this model class, i.e. <span class="arithmatex">\(y_i\)</span> and
+<span class="arithmatex">\(x_i\)</span> truly do have some linear relationship. For simplicity's sake, we
+'re using a linear model but in reality, we often want much more
+flexible models. We will examine this in further detail in the model
+selection section.
+:::</p>
+<p>So we have: $<span class="arithmatex">\(\begin{equation}
+\label{eq:obs_1}
+    y = ax + \epsilon_x
+\end{equation}\)</span>$ where <span class="arithmatex">\(\epsilon_x \sim \mathcal{N}(0, \sigma^2)\)</span> is our
+Gaussian noise term. We want to know how likely it is that our model
+could have generated this dataset. Specifically, the is defined as:
+$<span class="arithmatex">\(\begin{equation}
+\theta_{\text{ML}} = \mathop{\mathrm{arg\,max}}_{\theta} p(\mathcal{D} \mid \theta)
+\end{equation}\)</span>$</p>
+<p>We begin by computing the likelihood that the data was generated by our
+model, i.e. <span class="arithmatex">\(p(\mathcal{D} \mid \theta)\)</span>. Since the only random term in
+<span class="arithmatex">\((\ref{eq:obs_1})\)</span> is <span class="arithmatex">\(\epsilon_x\)</span>, the random variable <span class="arithmatex">\(y\)</span>'s
+distribution is just a displaced version of <span class="arithmatex">\(\epsilon_x\)</span>'s distribution.
+We have:</p>
+<div class="arithmatex">\[\begin{equation}
+    y \mid a, x, \sigma^2 \sim \mathcal{N}(y ; ax, \sigma^2)
+\end{equation}$$ $$\begin{equation}
+    p(y \mid x, a, \sigma^2) = \frac{1}{\sqrt{2 \pi \sigma^2}} \exp \left \{ -\frac{1}{2 \sigma^2} (y - ax)^2 \right \}
+\end{equation}\]</div>
+<p>However, this is the likelihood of a single sample <span class="arithmatex">\((x_i, y_i)\)</span>. We want
+the likelihood of the entire dataset. Let
+<span class="arithmatex">\(\mathbf{y} = (y_1, \dots, y_n)^T, \mathbf{X} = (x_1, \dots, x_N)^T\)</span>. We
+can assume that <span class="arithmatex">\(\mathbf{y}\)</span> is <strong>conditionally independent</strong> on the
+parameters <span class="arithmatex">\(a, \sigma^2\)</span>.</p>
+<p>:::: centeredboxblue
+::: example
+<strong>Example: 1</strong>. <strong>Conditional Independence</strong></p>
+<p>Suppose we have a normal distribution <span class="arithmatex">\(\mathcal{N}(\mu, 1)\)</span>. The first
+sample I draw from this distribution has value <span class="arithmatex">\(1000000\)</span>. Does this
+influence your beliefs about the second sample I will draw? It should.
+Clearly, sample 1 and 2 are not completely independent.</p>
+<p>If the distribution is <span class="arithmatex">\(\mathcal{N}(1000001, 1)\)</span> and the first sample I
+draw is <span class="arithmatex">\(1000000\)</span>, does that influence your beliefs about the second
+sample? It shouldn't really. These samples are <strong>conditionally
+independent</strong> once the parameters of the distribution are known.
+:::
+::::</p>
+<p>We want to find the likelihood of the entire dataset,
+<span class="arithmatex">\(p(y_1, \dots y_n \mid x_1, \dots, x_n, \sigma^2, a) = p(\mathbf{y} \mid \mathbf{x}, a, \sigma^2)\)</span>.
+We have: $<span class="arithmatex">\(\begin{align}
+p(\mathbf{y} \mid a, \mathbf{X}, \sigma^2) &amp;= \prod_{i = 1}^n p(y_i \mid a, x_i, \sigma^2) \\
+&amp;= \prod_{i = 1}^n \frac{1}{\sqrt{2 \pi \sigma^2}} \exp \left \{
+- \frac{1}{2 \sigma^2} (y_i - ax_i)^2
+\right \} \\
+&amp;= \frac{1}{(2 \pi \sigma^2)^{\frac{n}{2}}} \exp \left \{
+- \frac{1}{2 \sigma^2} \sum_{i = 1}^n (y_i^2 - 2 a x_i y_i + a^2 x_i^2)
+\right \} \\
+&amp;= \frac{1}{(2 \pi \sigma^2)^{\frac{n}{2}}} \exp \left \{
+- \frac{1}{2 \sigma^2} (\mathbf{y}^T \mathbf{y} - 2 a \mathbf{x}^T \mathbf{y} + a^2 \mathbf{x}^T \mathbf{x})
+\right \}
+\end{align}\)</span>$ A common trick is to take the log-likelihood (this
+could've been done earlier to convert the product to a sum but this also
+works). $<span class="arithmatex">\(\begin{align}
+    \log p(\mathbf{y} \mid a, \mathbf{X}, \sigma^2) = - \frac{n}{2} \log (2 \pi) - \frac{n}{2} \log (\sigma^2) - \frac{1}{2\sigma^2} (\mathbf{y}^T \mathbf{y} - 2 a \mathbf{x}^T \mathbf{y} + a^2 \mathbf{x}^T \mathbf{x})
+\end{align}\)</span>$ Now, by taking derivatives we can find maximum likelihood
+estimators. $<span class="arithmatex">\(\begin{align}
+    0 = \frac{\partial \log p(\mathbf{y} \mid a, \mathbf{X}, \sigma^2)}{\partial a} &amp;= \frac{d}{da} 2 a \mathbf{x}^T \mathbf{y} - \frac{d}{da} a^2 \mathbf{x}^T \mathbf{x} \\
+    2 a \mathbf{x}^T \mathbf{x} &amp;= 2 \mathbf{x}^T \mathbf{y}  \\
+   \Aboxed{a_{\text{ML}} &amp;= \frac{\mathbf{x}^T \mathbf{y}}{\mathbf{x}^T \mathbf{x}}}
+\end{align}\)</span>$ $<span class="arithmatex">\(\begin{align}
+    0 = \frac{\partial \log p(\mathbf{y} \mid a, \mathbf{X}, \sigma^2)}{\partial \sigma^2} &amp;= - \frac{n}{2 \sigma^2} + \frac{1}{2 \sigma^4} (\mathbf{y} - a \mathbf{x})^2 \\
+    \Aboxed{\sigma^2_{\text{ML}} &amp;= \frac{1}{n} (\mathbf{y} - a_{\text{ML}} \mathbf{x})^2}
+\end{align}\)</span>$</p>
+<p>:::: centeredboxgreen
+::: intuition
+<strong>Intuition Check: 1</strong>. <strong>Likelihood</strong></p>
+<p>The <strong>likelihood</strong>, <span class="arithmatex">\(p(D \mid a)\)</span> is the probability of observing some
+data points <span class="arithmatex">\(D\)</span> given a parameter setting <span class="arithmatex">\(a\)</span>. The <strong>maximum likelihood
+estimators</strong> are the values which maximize this, i.e.
+<span class="arithmatex">\(\hat{a} = \mathop{\mathrm{arg\,max}}_a p(D \mid a)\)</span>. Intuitively, if we
+set our parameters to a specific <span class="arithmatex">\(a_0\)</span> and our likelihood decreases, we
+know <span class="arithmatex">\(a_0\)</span> is unlikely to be the correct parameter setting (or
+equivalent to <span class="arithmatex">\(a\)</span> in the observation model). Maximizing likelihood is a
+<em>frequentist</em> method but isn't always the correct solution.
+:::
+::::</p>
+<p>The MLE for the coefficient in the linear regression problem is the
+standard result -
+<span class="arithmatex">\(\hat{a} = \frac{\text{Cov}(X, y)}{\mathop{\mathrm{Var}}(X)} = (X^T X)^{-1} X^T y\)</span>
+. The MLE for the variance of the noise term is the mean-squared-error -
+MSE can be written as the sum of bias + variance and since the bias of
+the error term is <span class="arithmatex">\(0\)</span> (as it has <span class="arithmatex">\(0\)</span> mean), the MSE is directly
+equivalent to the variance <span class="arithmatex">\(\sigma^2\)</span>.</p>
+<p>:::: centeredboxgreen
+::: intuition
+<strong>Intuition Check: 2</strong>. <strong>Likelihood</strong></p>
+<p>The likelihood can be written as
+<span class="arithmatex">\(p(\mathbf{y} \mid \mathbf{x}) = \prod_{i = 1}^n p(y_i \mid x_i)\)</span>
+:::
+::::</p>
+<h2 id="map">MAP<a class="headerlink" href="#map" title="Permanent link">&para;</a></h2>
+<p>Maximizing <span class="arithmatex">\(p(D \mid a)\)</span> as the likelihood is maximizing the probability
+of observing <span class="arithmatex">\(D\)</span> given <span class="arithmatex">\(a\)</span>. But we care about setting our parameters
+correctly, not just observing <span class="arithmatex">\(D\)</span>. <strong>Maximum a posteriori estimation</strong>
+is about maximizing the posterior probability, or the probability of the
+parameters given the data. Specifically, the MAP is:</p>
+<div class="arithmatex">\[\hat{a} = \mathop{\mathrm{arg\,max}}_a p(a | D) \propto \mathop{\mathrm{arg\,max}}_a p(D | a) p(a)$$
+$$= \mathop{\mathrm{arg\,max}}_a \log p(a | D) = \mathop{\mathrm{arg\,max}}_a \log p(D | a) + \mathop{\mathrm{arg\,max}}_a \log p(a)\]</div>
+<p>If we place a prior distribution over <span class="arithmatex">\(a \sim \mathcal{N}(0, \gamma^2)\)</span>,
+then we have:
+$<span class="arithmatex">\(p(a \mid \gamma^2, \mathbf{y}, X, \sigma^2) = p(\mathbf{y} \mid X, \sigma^2, a) \ p(a \mid \gamma^2)\)</span>$
+$<span class="arithmatex">\(\log p(a \mid D, \gamma^2) = \log p(\mathbf{y} \mid X, \sigma^2, a) + \log p(a \mid \gamma^2)\)</span>$</p>
+<p>We know the form of the log-likelihood as derived above.
+$<span class="arithmatex">\(\log p(a \mid \gamma^2) = \log
+\left ( \frac{1}{\sqrt{2 \pi \gamma^2}} \exp \left \{ - \frac{1}{2 \gamma^2} a^2    \right \} \right )\)</span>$
+$<span class="arithmatex">\(= - \frac{1}{2} \log (2\pi \gamma^2) - \frac{a^2}{2 \gamma^2}\)</span>$ So the
+log-posterior is:
+$<span class="arithmatex">\(\log p(a \mid D, \gamma^2) = - \frac{n}{2} \log (2 \pi \sigma^2)  - \frac{1}{2 \sigma^2}(\mathbf{y} - a \mathbf{x})^2 - \frac{1}{2} \log (2 \pi \gamma^2) - \frac{a^2}{2 \gamma^2}\)</span>$
+$<span class="arithmatex">\(\hat{a}_{\text{MAP}} = \mathop{\mathrm{arg\,min}}_a \frac{1}{2 \sigma^2} ((y - a \mathbf{x})^2 + \frac{\sigma^2}{\gamma^2} a^2)\)</span>$
+$<span class="arithmatex">\(= \mathop{\mathrm{arg\,min}}_a (y - a \mathbf{x})^2 + \lambda a^2\)</span>$</p>
+<p>:::: centeredboxred
+::: warning
+<strong>Warning: 1</strong>. <strong>MAP is not Bayesian</strong></p>
+<p>We've essentially recovered ridge regression from assuming Gaussian
+noise with a Gaussian prior. We can also recover Lasso regression from
+assuming Laplace noise with a Laplace prior. However, MAP Estimation is
+not a Bayesian method. The idea behind Bayesian inference is to
+construct a probability distribution over the set of possible values for
+<span class="arithmatex">\(a\)</span>. MAP does not marginalize over the prior distribution so it does not
+constitute a fully Bayesian treatment.
+:::
+::::</p>
+<h2 id="bayesian-inference">Bayesian Inference<a class="headerlink" href="#bayesian-inference" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Prior</strong>: We begin with some prior distribution <span class="arithmatex">\(p(a)\)</span>. We have
+    some dataset <span class="arithmatex">\(D\)</span> so we can compute the likelihood <span class="arithmatex">\(p(D \mid a)\)</span> to
+    evaluate how well a particular setting of <span class="arithmatex">\(a\)</span> matches the dataset
+    (the probability of observing <span class="arithmatex">\(D\)</span> given <span class="arithmatex">\(a\)</span>).</p>
+</li>
+<li>
+<p><strong>Posterior</strong>: We can then compute the posterior distribution.
+    $<span class="arithmatex">\(p(a \mid D) \propto p(D \mid A) \ p(a)\)</span>$</p>
+</li>
+<li>
+<p><strong>Bayesian Model Average</strong>: Now, given our updated beliefs,
+    <span class="arithmatex">\(p(a \mid D)\)</span>, we want to compute the <strong>predictive distribution</strong>.
+    Take our linear regression example - we have some dataset <span class="arithmatex">\(D\)</span> which
+    you might think of as the training dataset. Now we have a new point
+    <span class="arithmatex">\(x_*\)</span> and want to use our beliefs to construct a predictive
+    distribution for <span class="arithmatex">\(y_*\)</span>. In computing the predictive distribution, we
+    again marginalize over the parameter <span class="arithmatex">\(a\)</span>.
+    $<span class="arithmatex">\(p(y_* \mid x_*, \hat{\sigma}^2, \hat{\gamma}^2, \mathbf{y}, X) = \int_a p(y_*, a \mid x_*, \hat{\sigma}^2, \hat{\gamma}^2, \mathbf{y}, X) \ da\)</span>$
+    $<span class="arithmatex">\(= \int_a p(y_* \mid x_*, a, \hat{\sigma}^2) \ p(a \mid \hat{\gamma}^2, \mathbf{y}, X) \ da\)</span>$</p>
+<p>The Bayesian Model Average essentially weights all of the
+predictions of <span class="arithmatex">\(y_*\)</span> with some weight setting <span class="arithmatex">\(a\)</span> by the posterior
+probability of <span class="arithmatex">\(a\)</span>. The posterior probability is the probability of
+<span class="arithmatex">\(a\)</span> after having observed the data (i.e. how well <span class="arithmatex">\(a\)</span> matches the
+data).</p>
+</li>
+</ol>
+<p>:::: centeredboxgreen
+::: intuition
+<strong>Intuition Check: 3</strong>. <strong>Marginalizing over the Posterior</strong></p>
+<p>Observe that when we were marginalizing over the data to obtain the
+model evidence, we marginalized over the prior distribution (so each
+likelihood was being weighted by our prior belief in it). When we
+marginalize over <span class="arithmatex">\(a\)</span> now, we're marginalizing over the posterior
+distribution. Now, each value of <span class="arithmatex">\(y_*\)</span> conditional on some value of <span class="arithmatex">\(a\)</span>
+is weighted by our updated belief in it, derived from the training data
+<span class="arithmatex">\(D\)</span>.</p>
+<p>The idea with Bayesian Model Averaging is to <em>not</em> bet everything on a
+single <span class="arithmatex">\(a\)</span> but to consider all possible parameter settings <span class="arithmatex">\(a\)</span> and also
+to assume that the parameters are not completely determined by the data.
+:::
+::::</p>
+<p>Generally, as the number of samples observed in <span class="arithmatex">\(D\)</span> increases, the
+posterior distribution becomes increasingly sharp, centered around the
+true parameter value <span class="arithmatex">\(\hat{a}\)</span>. This can be seen in the following
+diagram from Bishop (3.7). You can view the multi-variate Gaussian
+describing the prior / posterior as concentrating and sharpening around
+the true parameter value. Sequentially, we begin with a prior, derive a
+posterior and the posterior becomes the new prior - this is the <strong>online
+nature</strong> of sequential Bayesian learning.</p>
+<figure id="fig:plane" data-latex-placement="htp">
+<img src="Images/posterior_sharpening.png" style="width:8cm" />
+<figcaption>Posterior Concentration</figcaption>
+</figure>
+
+<p><strong>Bayesian Inference</strong> is the process of determining the posterior and
+thus, the Bayesian Model Average.</p>
+<p>:::: centeredboxblue
+::: example
+<strong>Example: 2</strong>. <strong>Frequentist vs Bayesian Urns</strong></p>
+<p>Suppose we have <span class="arithmatex">\(11\)</span> urns <span class="arithmatex">\(u_{[0, \dots, 10]}\)</span>. Each urn has <span class="arithmatex">\(10\)</span> balls.
+The <span class="arithmatex">\(i\)</span>th urn has <span class="arithmatex">\(i\)</span> black balls and <span class="arithmatex">\(10 - i\)</span> white balls. So the first
+urn has <span class="arithmatex">\(0\)</span> black balls, the <span class="arithmatex">\(10\)</span>th urn has <span class="arithmatex">\(10\)</span> black balls.</p>
+<p>You are blindfolded and are given an urn. You draw <span class="arithmatex">\(10\)</span> balls with
+replacement from the urn, one at a time. <span class="arithmatex">\(3\)</span> balls are black and <span class="arithmatex">\(7\)</span>
+balls are white. What is the probability of the next ball being black?
+Specifically, is the probability greater than, equal to, or less than
+<span class="arithmatex">\(30 \%\)</span>?</p>
+<p>The MLE solution is to say that you are in the <span class="arithmatex">\(3\)</span>rd urn and that the
+probability is equal to <span class="arithmatex">\(30\%\)</span>. However, this doesn't incorporate
+uncertainty about the fact that you may be in the <span class="arithmatex">\(4\)</span>th or <span class="arithmatex">\(5\)</span>th urn.
+This uncertainty is included in the Bayesian Model Average. In reality,
+the probability of the next ball being black is around <span class="arithmatex">\(34\%\)</span>.
+:::
+::::</p>
+<p>:::: centeredboxred
+::: warning
+<strong>Warning: 2</strong>. <strong>MLE isn't necessarily optimal</strong></p>
+<p><strong>Gaussian Mixture Models</strong> are extremely expressive - they're dense in
+the set of probability distributions and a mixture of <span class="arithmatex">\(4\)</span> or <span class="arithmatex">\(5\)</span>
+Gaussians is sufficient to model most classical statistical settings.</p>
+<p>Specifically, we can gain infinite likelihood with a mixture of two
+Gaussians. Note that this is density estimation so we're just predicting
+<span class="arithmatex">\(X\)</span>, rather than <span class="arithmatex">\(y\)</span> from <span class="arithmatex">\(X\)</span>.
+$<span class="arithmatex">\(p(D \mid \mu_1, \mu_2, \sigma_1^2, \sigma_2^2) = \prod_{i = 1}^n \frac{w_1}{\sqrt{2 \pi \sigma_1^2}} \exp \left \{ - \frac{1}{2 \sigma_1^2} (x_i - \mu_1)^2 \right \} + \frac{w_2}{\sqrt{2 \pi \sigma_2^2}} \exp \left \{ - \frac{1}{2 \sigma_2^2} (x_i - \mu_2)^2   \right \}\)</span>$</p>
+<p>By setting <span class="arithmatex">\(\mu_1 = x_j\)</span> and <span class="arithmatex">\(\sigma_1^2 \to 0\)</span>, we can get essentially
+infinite likelihood for <span class="arithmatex">\(x_j\)</span>. The other Gaussian provides probability
+mass to the other points to make this the product of infinity with other
+non-zero numbers to get essentially infinite likelihood. This doesn't
+mean that the model fits the data well - in fact, it fits it extremely
+poorly. This is an example of <strong>MLE overfitting</strong>. To solve this, models
+will often be re-initialized with the hope of falling into a local
+minimum rather than a global minimum. This suggests that MLE is not a
+good objective function at all for this specific case.
+:::
+::::</p>
+<h2 id="marginal-likelihood">Marginal Likelihood<a class="headerlink" href="#marginal-likelihood" title="Permanent link">&para;</a></h2>
+<p>There are <span class="arithmatex">\(3\)</span> different ways to approach any ML problem. In each case,
+we have some function <span class="arithmatex">\(f(x, w)\)</span> that we want to estimate by inferring
+information about <span class="arithmatex">\(w\)</span>.</p>
+<ol>
+<li>
+<p>Directly specific some loss function <span class="arithmatex">\(L\)</span> and minimize it with
+    respect to <span class="arithmatex">\(w\)</span>.</p>
+</li>
+<li>
+<p>Create a probabilistic story about how the data was generated
+    (observation model) to form a likelihood <span class="arithmatex">\(p(D \mid w)\)</span> and maximize
+    this with respect to <span class="arithmatex">\(w\)</span> (MLE or MAP).</p>
+</li>
+<li>
+<p>Take the Bayesian Approach. Compute the Bayesian Model Average,
+    integrating over all possible parameter settings, weighted by their
+    posterior probabilities for the predictive distribution.</p>
+</li>
+</ol>
+<p>Approaches <span class="arithmatex">\(1\)</span> and <span class="arithmatex">\(2\)</span> are very similar but the full Bayesian approach
+is very different. This function is very flexible - <span class="arithmatex">\(f(x, w)\)</span> can be
+done for regression / classification, unsupervised learning (as
+<strong>density estimation</strong>) and the procedure for doing these is only
+trivially different.</p>
+<p>In <strong>Bayesian Linear Regression</strong>, consider the general form of a
+<strong>Linear Gaussian Model</strong>: $<span class="arithmatex">\(y = \mathbf{w}^T \phi(x) + \epsilon(x)\)</span>$
+$<span class="arithmatex">\(\epsilon(x) \sim \mathcal{N}(0, \sigma^2)\)</span>$
+$<span class="arithmatex">\(\mathbf{w} \mid \alpha \sim \mathcal{N}(0, \alpha^2 I)\)</span>$</p>
+<p>Here, <span class="arithmatex">\(\phi(x)\)</span> is a vector of basis functions (for example,
+<span class="arithmatex">\(\phi(x) = [1, x, x^2, \dots, x^P]^T\)</span>). Clearly, <span class="arithmatex">\(y(x)\)</span> would be a
+non-linear function but would be linear in <span class="arithmatex">\(w\)</span>, the parameter we're
+trying to estimate so we still consider this a linear model.</p>
+<p>For a dataset <span class="arithmatex">\(\mathcal{D} = \{(x_i, y_i)\}_{i = 1}^n\)</span>, we want to find
+the marginal likelihood, <span class="arithmatex">\(p(\mathbf{y} \mid X, \sigma^2, \alpha^2)\)</span>.
+This is the denominator in Bayes equation, also known as the <strong>partition
+function</strong>.</p>
+<p>First, we marginalize over <span class="arithmatex">\(\mathbf{w}\)</span>. $<span class="arithmatex">\(\begin{equation}
+    p(\mathbf{y} \mid X, \sigma^2, \alpha^2) = \int p(\mathbf{y} \mid \mathbf{w}, X, \sigma^2) p(\mathbf{w} \mid \alpha) \ d\mathbf{w}
+\end{equation}\)</span>$</p>
+<p>The prior and likelihood are both normal: $<span class="arithmatex">\(\begin{equation}
+    = \int \mathcal{N}(\mathbf{w} ; 0, \alpha^2 I) \mathcal{N}(\mathbf{y} ; \bm{\Phi} \mathbf{w}, \sigma^2 I) \ d\mathbf{w}
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    = c \int \exp \left \{- \frac{1}{2} \left ( \frac{\mathbf{w}^T \mathbf{w}}{\alpha^2} + \frac{(\mathbf{y} - \bm{\Phi} \mathbf{w})^T (\mathbf{y} - \bm{\Phi} \mathbf{w})}{\sigma^2}  \right )  \right \} \ d\mathbf{w}
+\end{equation}\)</span>$</p>
+<div class="arithmatex">\[\begin{equation}
+    = c \exp \left \{
+    - \frac{1}{2}
+    \left [
+    \frac{\bm{w}^T \bm{w}}{\alpha^2} +
+    \frac{1}{\sigma^2} (\bm{y}^T \bm{y} + \bm{w}^T \bm{\Phi}^T \bm{\Phi} \bm{w}  - 2 \bm{w}^T \bm{\Phi}^T \bm{y})
+    \right ]
+    \right \}
+\end{equation}\]</div>
+<div class="arithmatex">\[\begin{equation}
+\label{eq:lambda}
+    = c \exp \left \{
+    - \frac{1}{2}
+    \left [
+    \bm{w}^T (\frac{I}{\alpha^2} + \frac{\bm{\Phi}^T \bm{\Phi}}{\sigma^2}) \bm{w} + \frac{\bm{y}^T \bm{y}}{\sigma^2} - 2 \frac{\bm{w}^T \bm{\Phi}^T \bm{y}}{\sigma^2}
+    \right ]
+    \right \}
+\end{equation}\]</div>
+<p>Write the precision matrix,
+<span class="arithmatex">\(\Lambda = \frac{I}{\alpha^2} + \frac{\bm{\Phi}^T \bm{\Phi}}{\sigma^2}\)</span>.</p>
+<div class="arithmatex">\[\begin{equation}
+\label{eq:5}
+= c' \exp \left \{
+- \frac{1}{2}
+\left [
+\bm{w}^T \Lambda \bm{w} - 2 \frac{\bm{w}^T \bm{\Phi}^T \bm{y}}{\sigma^2}
+\right ]
+\right \}
+\end{equation}\]</div>
+<p>Now we can really complete the square. First, we need to figure out the
+mean vector. We have:</p>
+<div class="arithmatex">\[\begin{equation}
+(\bm{w} - \bm{\mu})^T \Lambda (\bm{w} - \bm{\mu}) = \bm{w}^T \Lambda \bm{w} + \bm{\mu}^T \Lambda \bm{\mu} - 2 \bm{w}^T \Lambda \bm{\mu}
+\end{equation}\]</div>
+<p>By inspection, we have: $<span class="arithmatex">\(\begin{equation}
+\Lambda \bm{\mu} = \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    \bm{\mu} = \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}
+\end{equation}\)</span>$</p>
+<p>Substituting in our mean vector, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+(\bm{w} - \bm{\mu})^T \Lambda (\bm{w} - \bm{\mu}) = \bm{w}^T \Lambda \bm{w} + \frac{\bm{y}^T \bm{\Phi}}{\sigma^2} \Lambda^{-1} \Lambda \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2} - 2 \bm{w}^T \Lambda \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}
+\end{equation}\]</div>
+<div class="arithmatex">\[\begin{equation}
+= \bm{w}^T \Lambda \bm{w} + \frac{\bm{y}^T \bm{\Phi}}{\sigma^2} \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2} - 2 \bm{w}^T \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}
+\end{equation}$$ $$\begin{equation}
+(\bm{w} - \bm{\mu})^T \Lambda (\bm{w} - \bm{\mu}) - \frac{\bm{y}^T \bm{\Phi}}{\sigma^2} \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2} = \bm{w}^T \Lambda \bm{w} - 2 \bm{w}^T \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}
+\end{equation}\]</div>
+<p>Substituting in and putting the product of our MVGs back into the
+integral, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+p(\bm{y} \mid X, \sigma^2, \alpha^2, \bm{z}) = c' \int \exp  \left \{ - \frac{1}{2} \left [
+(\bm{w} - \bm{\mu})^T \Lambda (\bm{w} - \bm{\mu}) - \frac{\bm{y}^T \bm{\Phi}}{\sigma^2} \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}
+\right ]
+\right \}
+\end{equation}\]</div>
+<div class="arithmatex">\[\begin{equation}
+= c'' \int \exp \left \{ - \frac{1}{2} (\bm{w} - \bm{\mu})^T \Lambda (\bm{w} - \bm{\mu}) \right \} d\bm{w}
+\end{equation}\]</div>
+<p>The exponential term is the unnormalized version of
+<span class="arithmatex">\(\mathcal{N}(\bm{w} ; \bm{\mu}, \Lambda^{-1})\)</span>. Since the integral over
+<span class="arithmatex">\(\bm{w}\)</span> must be normalized, this must integrate to the normalizing
+coefficient or:</p>
+<div class="arithmatex">\[\begin{equation}
+\int \exp \left \{ - \frac{1}{2} (\bm{w} - \bm{\mu})^T \Lambda (\bm{w} - \bm{\mu}) \right \} d\bm{w} = \frac{(2 \pi)^{\frac{D}{2}}}{\det (\Lambda)^{\frac{1}{2}}}
+\end{equation}\]</div>
+<p>So we get: $<span class="arithmatex">\(\begin{equation}
+p(\bm{y} \mid X, \sigma^2, \alpha^2, \bm{z}) = c'' \frac{(2 \pi)^{\frac{D}{2}}}{\det (\Lambda)^{\frac{1}{2}}}
+\end{equation}\)</span>$</p>
+<div class="arithmatex">\[\begin{equation}
+p(\bm{y} \mid X, \sigma^2, \alpha^2, \bm{z}) = \frac{\exp \left \{- \frac{1}{2} \left [ \frac{\bm{y}^T \bm{y}}{\sigma^2} - \frac{\bm{y}^T \bm{\Phi}}{\sigma^2} \Lambda^{-1} \frac{\bm{\Phi}^T \bm{y}}{\sigma^2}   \right ] \right \}}{(2 \pi \sigma^2)^\frac{n}{2} \det (\Lambda)^{\frac{1}{2}} (\alpha^2)^{\frac{D}{2}}}
+\end{equation}\]</div>
+<div class="arithmatex">\[\begin{equation}
+\label{eq:e7}
+= \frac{
+\exp \left \{
+- \frac{1}{2} \bm{y}^T \left [ \frac{I}{\sigma^2} - \frac{ \bm{\Phi}}{\sigma^2} \Lambda^{-1} \frac{\bm{\Phi}^T}{\sigma^2}   \right ] \bm{y}
+\right \}
+}{(2 \pi \sigma^2)^\frac{n}{2} \det (\Lambda)^{\frac{1}{2}} (\alpha^2)^{\frac{D}{2}}}
+\end{equation}\]</div>
+<p>Define
+<span class="arithmatex">\(\Lambda_0 = \frac{1}{\sigma^2} I - \frac{1}{\sigma^4} \bm{\Phi} \Lambda^{-1} \bm{\Phi}^T\)</span>.
+Then, the numerator for <a href="#eq:e7">[eq:e7]</a>{reference-type="ref"
+reference="eq:e7"} becomes the exponential for the unnormalized Gaussian
+distribution <span class="arithmatex">\(\mathcal{N}(0, \Lambda_0^{-1})\)</span>. First, by the Woodbury
+Matrix identity, we'll find the covariance matrix
+<span class="arithmatex">\(\Sigma = \Lambda_0^{-1}\)</span>. We have: $<span class="arithmatex">\(\begin{equation}
+    (A + UCV)^{-1} = A^{-1} - A^{-1} U (C^{-1} + V A^{-1} U)^{-1} V A^{-1}
+\end{equation}\)</span>$</p>
+<p>Define <span class="arithmatex">\(C = \frac{\Lambda^{-1}}{\sigma^4}\)</span>,
+<span class="arithmatex">\(U = - \bm{\Phi}, V = \bm{\Phi}^T, A = \frac{I}{\sigma^2}\)</span>. Then, we
+have: $<span class="arithmatex">\(\begin{equation}
+    \Lambda_0^{-1} = \sigma^2 I - \sigma^2 I \bm{\Phi} (\sigma^4 \Lambda - \sigma^2 \bm{\Phi}^T \bm{\Phi})^{-1} \bm{\Phi}^T \sigma^2 I
+\end{equation}\)</span>$</p>
+<p>Substitute in <span class="arithmatex">\(\Lambda\)</span>, we get: $<span class="arithmatex">\(\begin{align}
+    \Lambda_0^{-1} &amp;= \sigma^2 I + \sigma^2 \bm{\Phi} (\sigma^4 (\frac{I}{\alpha^2} + \frac{\bm{\Phi}^T \bm{\Phi}}{\sigma^2}) - \sigma^2 \bm{\Phi}^T
+    \bm{\Phi})^{-1} \bm{\Phi}^T \sigma^2 \\
+    &amp;= \sigma^2 I + \sigma^4 \bm{\Phi}( \frac{\sigma^4}{\alpha^2} I + \sigma^2 \bm{\phi}^T \bm{\Phi} - \sigma^2 \bm{\Phi}^T \bm{\Phi})^{-1} \bm{\Phi}^T \\
+    &amp;= \sigma^2 I + \sigma^4 \bm{\Phi} (\frac{\sigma^4}{\alpha^2} I)^{-1} \bm{\Phi}^T \\
+    &amp;= \sigma^2 I + \alpha^2 \bm{\Phi} \bm{\Phi}^T
+\end{align}\)</span>$</p>
+<p>This is the covariance matrix for the unnormalized probability
+distribution in the numerator. We will now find it's determinant. By the
+matrix determinant lemma, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    \det(A + UWV^T) = \det(W^{-1} + V^T A^{-1} U) \det(W) \det(A)
+\end{equation}$$ $$\begin{equation}
+    \det(\sigma^2 I + \bm{\Phi} \alpha^2 I \bm{\Phi}^T) = \det(\frac{I}{\alpha^2} + \bm{\Phi}^T \frac{I}{\sigma^2} \bm{\Phi}) \det(\alpha^2 I) \det (\sigma^2 I)
+\end{equation}\]</div>
+<p>Notice that
+<span class="arithmatex">\(\Lambda = \frac{I}{\alpha^2} + \frac{\bm{\Phi}^T \bm{\Phi}}{\sigma^2}\)</span>.
+So we can re-write: $<span class="arithmatex">\(\begin{equation}
+    \det(\Lambda_0^{-1}) = \det(\Lambda) (\alpha^2)^D (\sigma^2)^N
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+\label{eq:lambda_0}
+    \det(\Lambda_0^{-1})^{\frac{1}{2}} = \det(\Lambda)^{\frac{1}{2}}(\alpha^2)^{\frac{D}{2}} (\sigma^2)^{\frac{N}{2}}
+\end{equation}\)</span>$</p>
+<p>Recall our expression for the marginal likelihood (re-written here).</p>
+<div class="arithmatex">\[\begin{equation}
+     p(\bm{y} \mid X, \sigma^2, \alpha^2, \bm{z}) = \frac{
+\exp \left \{
+- \frac{1}{2} \bm{y}^T \left [ \frac{I}{\sigma^2} - \frac{ \bm{\Phi}}{\sigma^2} \Lambda^{-1} \frac{\bm{\Phi}^T}{\sigma^2}   \right ] \bm{y}
+\right \}
+}{(2 \pi)^{\frac{N}{2}} (\sigma^2)^\frac{n}{2} \det (\Lambda)^{\frac{1}{2}} (\alpha^2)^{\frac{D}{2}}}
+\end{equation}\]</div>
+<p>Substituting in our result from
+<a href="#eq:lambda_0">[eq:lambda_0]</a>{reference-type="ref"
+reference="eq:lambda_0"}, we get:</p>
+<div class="arithmatex">\[\begin{equation}
+    p(\bm{y} \mid X, \sigma^2, \alpha^2, \bm{z}) = \frac{
+\exp \left \{
+- \frac{1}{2} \bm{y}^T \Lambda_0 \bm{y}
+\right \}
+}{(2 \pi)^{\frac{N}{2}} \det(\Lambda_0^{-1})^{\frac{1}{2}}}
+\end{equation}\]</div>
+<p>In other words, this is a fully normalized Gaussian distribution, i.e.
+<span class="arithmatex">\(\mathbf{y} \mid X, \sigma^2, \alpha^2, \bm{z} \sim \mathcal{N}(0, \Lambda_0^{-1})\)</span>.</p>
+<p>Define <span class="arithmatex">\(\bm{\Sigma}_0 = \Lambda_0^{-1}\)</span> to be the covariance matrix of
+the marginal likelihood.</p>
+<p>Thus, the <strong>log marginal likelihood</strong> is:</p>
+<div class="arithmatex">\[\begin{equation}
+\log p(\mathbf{y} \mid \mathbf{z}, X, \alpha^2, \sigma^2) = - \frac{1}{2} \mathbf{y}^T \bm{\Sigma}_0 \mathbf{y} - \frac{1}{2} \log (\det(\bm{\Sigma}_0^{-1})) - \frac{N}{2} \log (2 \pi)
+\end{equation}\]</div>
+<p>This compartmentalizes nicely into a data fit and model complexity term.</p>
+<p>The data fit term is <span class="arithmatex">\(\mathbf{y}^T \bm{\Sigma}_0 \mathbf{y}\)</span> and the
+model complexity term is <span class="arithmatex">\(\log (\det(\bm{\Sigma}_0^{-1})\)</span>). The data fit
+term measures the discrepancy between the data your model expects (in
+the covariance matrix) and the data itself (in <span class="arithmatex">\(\mathbf{y}\)</span>). The
+determinant of the covariance matrix measures the volume of probability
+that can be explained by the model - so it penalizes more complex
+models. This is a built-in Occam's razor.</p>
+<p>We can perform <em>Marginal Likelihood Optimization</em> or <em>Type 2 MLE</em> to
+learn hyperparameters - this is much more efficient than grid search
+where the number of runs grows exponentially with the number of
+hyperparameters. It's very useful but doesn't answer the exact question
+we want - it answers the likelihood of the data under all parameter
+settings when we want the probability of the model class itself.</p>
+<h2 id="predictive-distribution">Predictive Distribution<a class="headerlink" href="#predictive-distribution" title="Permanent link">&para;</a></h2>
+<p>Let's say we have optimized the marginal likelihood to obtain point
+estimates <span class="arithmatex">\(\hat{\alpha}^2, \hat{\sigma}^2\)</span>. Our ultimate goal is to make
+predictions. With frequentist statistics, we make point estimate
+predictions but with a Bayesian toolbox, we can construct an entire
+distribution of predictions. We want to find
+<span class="arithmatex">\(p(y_* \mid \mathcal{D}, x_*, \hat{\sigma}^2, \hat{\alpha}^2)\)</span>. We can
+marginalize over the weights.</p>
+<div class="arithmatex">\[\begin{equation}
+    p(y_* \mid \mathcal{D}, x_*, \hat{\sigma}^2, \hat{\alpha}^2) = \int p(y_* \mid \mathbf{w}, x_*, \sigma^2) \ p(\mathbf{w} \mid \mathcal{D}, \hat{\alpha}^2) \ d\mathbf{w}
+\end{equation}\]</div>
+<p>First, we need to find the posterior distribution. We have:</p>
+<div class="arithmatex">\[\begin{equation}
+    p(\mathbf{w} \mid \mathcal{D}) \propto p(\mathcal{D} \mid \mathbf{w}) \ p(\mathbf{w} \mid \alpha)
+\end{equation}\]</div>
+<p>where <span class="arithmatex">\(\mathbf{w} \mid \alpha \sim \mathcal{N}(0, \alpha^2 I)\)</span>. However,
+we already found the posterior distribution as the integrand in the
+marginal likelihood. We found that
+<span class="arithmatex">\(\mathbf{w} \mid \mathcal{D} \sim N(\bm{\mu}, \Lambda^{-1})\)</span> where
+<span class="arithmatex">\(\bm{\mu} = \Lambda^{-1} \frac{\bm{\Phi}^T \mathbf{y}}{\sigma^2}\)</span> and
+<span class="arithmatex">\(\Lambda = \frac{I}{\alpha^2} + \frac{\bm{\Phi}^T \bm{\Phi}}{\sigma^2}\)</span>.
+In finding the predictive distribution, we can avoid computing the
+integral through the laws of total expectation and variance.</p>
+<div class="arithmatex">\[\begin{equation}
+    E[y_* \mid x_*, \hat{\sigma}^2, \hat{\alpha}^2, \mathcal{D}] = E_{\mathbf{w} \mid \hat{\alpha}^2, \mathcal{D}}[E[y_* \mid \mathbf{w}, x_*, \hat{\sigma}]]
+\end{equation}$$ $$\begin{equation}
+    E[y_* \mid \mathbf{w}, x_*, \hat{\sigma}] = E[\mathbf{w}^T \phi(x) + \mathcal{N}(0, \hat{\sigma}^2)] = \phi(x)^T E[\mathbf{w}]
+\end{equation}\]</div>
+<p>From the posterior mean, we know that: $<span class="arithmatex">\(\begin{equation}
+    \phi(x)^T E[\mathbf{w}] = \bm{\mu}^T \phi(x)
+\end{equation}\)</span>$</p>
+<p>The expectation of a scalar is a scalar so this is the predictive mean.
+For the predictive variance, we have: $<span class="arithmatex">\(\begin{equation}
+    \mathop{\mathrm{Var}}(y_* \mid x_*, \hat{\alpha}^2, \hat{\sigma}^2, \mathcal{D}) = E_{\mathbf{w} \mid \hat{\alpha}^2, \mathcal{D}}[\mathop{\mathrm{Var}}(y_* \mid x_*, \hat{\sigma}^2, \mathbf{w})] + \mathop{\mathrm{Var}}(E_{\mathbf{w} \mid \hat{\alpha}^2, \mathcal{D}}[y_* \mid x_*, \mathbf{w}, \hat{\sigma}^2])
+\end{equation}\)</span>$</p>
+<p>We have
+<span class="arithmatex">\(y_* \mid x_*, \hat{\sigma}^2, \mathbf{w} \sim \mathcal{N}(0, \hat{\sigma}^2)\)</span>
+so the variance is <span class="arithmatex">\(\hat{\sigma}^2\)</span> so the expectation of the variance
+is just <span class="arithmatex">\(\hat{\sigma}^2\)</span>. The variance of the expectation is just
+<span class="arithmatex">\(\mathop{\mathrm{Var}}[E_{\mathbf{w} \mid \hat{\alpha}^2, \mathcal{D}}[\mathbf{w}^T \phi(x_*) + \epsilon(x)]]\)</span>.
+The expectation just becomes <span class="arithmatex">\(\mathbf{w}^T \phi(x_*)\)</span>. The variance of
+this term is thus
+<span class="arithmatex">\(\phi(x_*)^T \mathop{\mathrm{Var}}[\mathbf{w}] \phi(x_*)\)</span>. However, the
+variance of this term is just the covariance matrix so we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    y_* \mid x_*, \mathcal{D}, \hat{\sigma}^2, \hat{\alpha}^2 \sim \mathcal{N}(y(x_*) ; m_*, \nu_*)
+\end{equation}$$ $$\begin{equation}
+    m_* = \bm{\mu}^T \phi(x)
+\end{equation}$$ $$\begin{equation}
+    \nu_* = \hat{\sigma}^2 + \phi(x_*)^T \Lambda^{-1} \phi(x_*)
+\end{equation}\]</div>
+<p>:::: centeredboxblue
+::: example
+<strong>Example: 3</strong>. <strong>Sanity Check</strong></p>
+<p><span class="arithmatex">\(m_* = \bm{\mu} ^T \phi(x)\)</span>: this is a reasonable answer for our mean as
+it's the inner product of our posterior mean (expected values of
+parameter after having observed <span class="arithmatex">\(\mathcal{D}\)</span>) with our parameters. The
+variance <span class="arithmatex">\(\nu_* = \sigma^2 + \phi(x_*)^T \Lambda^{-1} \phi(x_*)\)</span> so we
+have noise variance <span class="arithmatex">\(\sigma^2\)</span> and the uncertainty over the parameters.</p>
+<p>Consider the extreme. Suppose we have a ton of noise, i.e.
+<span class="arithmatex">\(\sigma \to \infty\)</span>. Then, the posterior mean goes to <span class="arithmatex">\(0\)</span> and variance
+goes to <span class="arithmatex">\(\alpha^2 I\)</span>. This is the prior. In other words, if there's a
+ton of noise and we can't infer information from the likelihood, our
+posterior becomes our prior. If <span class="arithmatex">\(\alpha \to 0\)</span>, we have zero variance
+over weights and our distribution becomes peaked with mean <span class="arithmatex">\(0\)</span> and
+variance <span class="arithmatex">\(0\)</span>. Our prior is too strong.
+:::
+::::</p>
+<p>To summarize:</p>
+<ol>
+<li>
+<p>We find the predictive distribution by marginalizing over different
+    parameter settings and weighting them by the posterior probability.
+    $<span class="arithmatex">\(\begin{equation}
+        p(y(x_*) \mid \alpha^2, \sigma^2) = \int p(y(x_*) \mid \mathbf{w}, \sigma^2) p(\mathbf{w} \mid \alpha^2) \ d\mathbf{w}
+    \end{equation}\)</span>$</p>
+</li>
+<li>
+<p>We optimize the hyperparameters by maximizing the marginal
+    likelihood of the data. $<span class="arithmatex">\(\begin{equation}
+        \hat{\alpha}^2, \hat{\sigma}^2 = \mathop{\mathrm{arg\,max}}_{\alpha^2, \sigma^2} p(D \mid \alpha^2, \sigma^2) = \mathop{\mathrm{arg\,max}}_{\alpha^2, \sigma^2} \int p(D \mid w, \sigma^2) p(w \mid \alpha^2) \ d\mathbf{w}
+    \end{equation}\)</span>$</p>
+</li>
+<li>
+<p>We make predictions
+    <span class="arithmatex">\(p(y(x_*) \mid \hat{\alpha}^2, \hat{\sigma}^2), x_*, \mathcal{D}\)</span>.</p>
+</li>
+</ol>
+<p>However, this does not constitute a fully Bayesian treatment. Fully
+Bayesian methods do not optimize hyperparameters but rather marginalize
+over them (Bayesian Model Average). We don't bet everything on a single
+setting of parameters because we have uncertainty over our parameters
+even after we've observed data. In this procedure, we're optimizing
+<span class="arithmatex">\(\hat{\sigma}^2, \hat{\alpha}^2\)</span> and conditioning our predictive
+distribution on those values. But our posterior over <span class="arithmatex">\(\alpha^2\)</span>
+shouldn't be a point mass but rather a distribution.</p>
+<p>What we really want to find is <span class="arithmatex">\(p(y(x_*) \mid \mathbf{y}, X, x_*)\)</span>.</p>
+<div class="arithmatex">\[p(y(x_*) \mid \mathbf{y}, X, x_*) = \int p(y(x_*) \mid \alpha^2, \sigma^2) p(\alpha^2, \sigma^2 \mid D) \ d\alpha^2  \ d\sigma^2\]</div>
+<p>We apply our reasoning for marginalizing over <span class="arithmatex">\(\mathbf{w}\)</span> to also
+marginalize over <span class="arithmatex">\(\alpha^2, \sigma^2\)</span>. The posterior distribution over
+<span class="arithmatex">\(\alpha^2, \sigma^2\)</span> is thus:</p>
+<div class="arithmatex">\[p(\alpha^2, \sigma^2 \mid D) \propto p(D \mid \alpha^2, \sigma^2) p(\alpha^2, \sigma^2)\]</div>
+<p>The earlier <span class="arithmatex">\(3\)</span>-step procedure is a reasonably Bayesian approach as it's
+doing the BMA over low-level parameters <span class="arithmatex">\(\mathbf{w}\)</span> which are highly
+influential on our predictions. Optimizing the marginal likelihood also
+has a automatic model complexity penalty which has less risk of
+overfitting so it's not a completely non-Bayesian approach. This is
+called <strong>empirical Bayes</strong>.</p>
+<p>The prior distribution has hyperparameters and we theoretically want to
+marginalize over those. However, this just constitutes moving one layer
+up a hierarchy of pr</p>
+<h1 id="model-comparison">Model Comparison<a class="headerlink" href="#model-comparison" title="Permanent link">&para;</a></h1>
+<h2 id="occams-razor">Occam's Razor<a class="headerlink" href="#occams-razor" title="Permanent link">&para;</a></h2>
+<p>Occam's Razor is a principle stating a preference for simple
+explanations: \"Accept the simplest explanation that fits the data\".</p>
+<p>The evidence for an explanation (hypothesis <span class="arithmatex">\(H_i\)</span> or model class <span class="arithmatex">\(M_i\)</span>)
+is simply the marginal likelihood: $<span class="arithmatex">\(\begin{equation}
+    p(\mathcal{D} \mid M_i) = \int p(\mathcal{D} \mid M_i, \theta) p(\theta) d\theta
+\end{equation}\)</span>$</p>
+<p>Occam's Razor advises us to buy the simplest explanation \"compatible
+with a set of observations\". But why should we embrace this rule of
+thumb? Aesthetics? Empirical success? Intuition?</p>
+<p>It turns out that marginal likelihood rigorously favors simpler (more
+constrained models). To understand why the evidence (marginal
+likelihood) would prefer simple models that fit the data, consider <span class="arithmatex">\(3\)</span>
+models in order of increasing complexity, <span class="arithmatex">\(M_1, M_2, M_3\)</span>.</p>
+<p>First, define the of a model to be the set of solutions which are a
+priori possible (or datasets which could be generated by our model). If
+our model is linear with zero noise, our model could only generate
+datasets which exhibit perfect linear relationships.</p>
+<p><span class="arithmatex">\(M_1\)</span> is a very simple and constrained model (like a linear model with
+noise). It can only generate a few datasets so it assigns high
+probability density to those few datasets and essentially <span class="arithmatex">\(\epsilon\)</span>
+probability to most datasets.</p>
+<p><span class="arithmatex">\(M_2\)</span> is a simple model with some flexibility. It has more support than
+<span class="arithmatex">\(M_1\)</span> but assigns higher probability to most datasets than <span class="arithmatex">\(M_3\)</span>.</p>
+<p><span class="arithmatex">\(M_3\)</span> is an extremely complex and flexible model (i.e. one that can
+generate many possible datasets). Naturally, since <span class="arithmatex">\(M_3\)</span> is a normalized
+probability distribution with a wider domain (support) than <span class="arithmatex">\(M_1\)</span>, it
+assigns non-zero probability density to more datasets than <span class="arithmatex">\(M_a\)</span> (i.e.
+has higher variance). However, this higher variance represents higher
+uncertainty as well. Since <span class="arithmatex">\(M_3\)</span> assigns probability to more datasets
+than <span class="arithmatex">\(M_1\)</span>, for datasets in the support of both <span class="arithmatex">\(M_1\)</span> and <span class="arithmatex">\(M_3\)</span>, <span class="arithmatex">\(M_3\)</span>
+has less probability to spread around than <span class="arithmatex">\(M_1\)</span>. Equivalently, since
+<span class="arithmatex">\(M_1\)</span> could generate less datasets than <span class="arithmatex">\(M_3\)</span>, it assigns higher
+probability to those datasets it could generate.</p>
+<p>::: big_idea
+Occam's Razor reflects the idea that more flexible models have higher
+variance (and thus, uncertainty). More flexible models can fit to more
+datasets, so over the space of datasets, are less confident. Simplistic
+models can fit to only a few datasets, so over those datasets, are very
+confident.
+:::</p>
+<p>The plot for different datasets against the evidence is shown below.
+Specifically, for a dataset <span class="arithmatex">\(D_*\)</span>, we see that a more simplistic model
+(i.e. <span class="arithmatex">\(M_2\)</span> with a lower support than <span class="arithmatex">\(M_3\)</span>), we have
+<span class="arithmatex">\(p(D_* \mid M_2) &gt; p(D_* \mid M_3)\)</span> and
+<span class="arithmatex">\(P(D_* \mid M_1) \approx \epsilon\)</span>. In other words, <span class="arithmatex">\(M_1\)</span> is so
+constrained its likelihood of having generated <span class="arithmatex">\(D_*\)</span> is essentially
+zero. Meanwhile, <span class="arithmatex">\(M_3\)</span> is so flexible, that while it can have generated
+<span class="arithmatex">\(D_*\)</span>, it also could have generated many other datasets so its
+likelihood of having generated <span class="arithmatex">\(D_*\)</span> is not that high. So <span class="arithmatex">\(M_2\)</span> is the
+most likely model class to have generated <span class="arithmatex">\(D_*\)</span>.</p>
+<figure id="fig:occam" data-latex-placement="htp">
+<img src="Images/occam.png" style="width:8cm" />
+<figcaption>Occam’s Razor</figcaption>
+</figure>
+
+<p>For any two competing models, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    \frac{p(M_1 \mid \mathcal{D})}{p(M_2 \mid \mathcal{D})} = \frac{p(M_1) p(\mathcal{D} \mid M_1)}{p(M_2) p(\mathcal{D} \mid M_2)}
+\end{equation}\]</div>
+<p>While there may be good reason to a priori prefer simpler solutions
+(i.e. set <span class="arithmatex">\(p(M_1) &gt; p(M_2)\)</span>), even without it we see that the marginal
+likelihood favors simpler models. Apart from the reasoning / image
+presented above, we can also evaluate the marginal likelihood itself to
+understand how the evidence supports Occam's Razor.</p>
+<h3 id="bayesian-evidence">Bayesian Evidence<a class="headerlink" href="#bayesian-evidence" title="Permanent link">&para;</a></h3>
+<p>Bayesian Inference operates at two levels - at the level of one model
+and at the level of comparing different models.</p>
+<ol>
+<li>
+<p><strong>Parameter Estimation</strong>. We assume <span class="arithmatex">\(M_i\)</span> is true and infer <span class="arithmatex">\(\theta\)</span>
+    from <span class="arithmatex">\(\mathcal{D}\)</span>. This is essentially parameter estimation.
+    Through Bayes Rule, we know the posterior distribution is:</p>
+<div class="arithmatex">\[\begin{equation}
+\label{eq:param_est}
+        p(\theta \mid \mathcal{D}, M_i) = \frac{p(\mathcal{D} \mid \theta, M_i) p(\theta \mid M_i)}{p(\mathcal{D} \mid M_i)}
+\end{equation}\]</div>
+<p>For the purposes of inferring <span class="arithmatex">\(\theta\)</span>, we can ignore
+<span class="arithmatex">\(p(\mathcal{D} \mid M_i)\)</span> as it doesn't rely on <span class="arithmatex">\(\theta\)</span>. To
+specifically compute the posterior distribution, we specify some
+prior <span class="arithmatex">\(p(\theta \mid M_i)\)</span> and then infer the likelihood as
+<span class="arithmatex">\(p(\mathcal{D} \mid \theta, M_i) = \prod_{j = 1}^N p(\mathcal{D}_j \mid \theta, M_i)\)</span>.
+The posterior of a specific value of <span class="arithmatex">\(\theta\)</span> is thus proportional
+to (how likely our data is to have been generated by <span class="arithmatex">\(\theta\)</span>)
+<span class="arithmatex">\(\times\)</span> (our current belief in <span class="arithmatex">\(\theta\)</span>).</p>
+<p>We can ignore the denominator (our evidence) here but it becomes
+important at the second level of inference.</p>
+</li>
+<li>
+<p><strong>Model Comparison</strong>. At the second level of inference, we wish to
+    infer which model is most likely given the data. Specifically, we
+    want to find: $<span class="arithmatex">\(\begin{equation}
+            p(M_i \mid \mathcal{D}) \propto p(D \mid M_i) p(M_i)
+    \end{equation}\)</span>$</p>
+<p>The data-dependent term <span class="arithmatex">\(p(D \mid M_i)\)</span> is the evidence for <span class="arithmatex">\(M_i\)</span>
+(and is also the normalizing constant in <span class="arithmatex">\((\ref{eq:param_est})\)</span>.
+This evidence is also known as the marginal likelihood as we have:</p>
+<div class="arithmatex">\[\begin{equation}
+\label{eq:evidence}
+        p(\mathcal{D} \mid M_i) = \int p(\mathcal{D} \mid \theta, M_i) p(\theta \mid M_i) \ d\theta
+\end{equation}\]</div>
+</li>
+</ol>
+<p>We shall see that the evidence in <span class="arithmatex">\((\ref{eq:evidence})\)</span> embodies Occam's
+Razor.</p>
+<p>First, we know that the integrand,
+<span class="arithmatex">\(p(\mathcal{D} \mid \theta, M_i) p(\theta \mid M_i)\)</span> is proportional to
+the posterior, <span class="arithmatex">\(p(\theta \mid \mathcal{D}, M_i)\)</span>. We also know that the
+posterior tends to be peaked at the most probable parameter
+<span class="arithmatex">\(\theta_{\text{MP}}\)</span>. The evidence can thus be approximated by the
+integrand's peak height multiplied by its width. $<span class="arithmatex">\(\begin{equation}
+    p(D \mid M_i) \approx p(D \mid \theta_{\text{MP}}) p(\theta_{\text{MP}} \mid M_i) \sigma_{\theta \mid D}
+\end{equation}\)</span>$</p>
+<p>Roughly, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    \text{Evidence} \approx \text{Likelihood} \times \text{Occam Factor}
+\end{equation}\]</div>
+<p>The Occam factor is
+<span class="arithmatex">\(p(\theta_{\text{MP}} \mid M_i) \sigma_{\theta \mid D}\)</span>. Suppose the
+prior is uniform on some interval <span class="arithmatex">\(\sigma_{\theta}\)</span>, the range of values
+of <span class="arithmatex">\(\theta\)</span> that are possible a priori, then we have
+<span class="arithmatex">\(p(\theta_{\text{MP}} \mid M_i) = \frac{1}{\sigma_{\theta \mid D}}\)</span>.</p>
+<p>Thus, the Occam Factor becomes: $<span class="arithmatex">\(\begin{equation}
+    \text{Occam Factor} = \frac{\sigma_{\theta \mid \mathcal{D}}}{\sigma_{\theta}}
+\end{equation}\)</span>$</p>
+<p>The width of the posterior is less than the width of the prior so Occam
+Factor <span class="arithmatex">\(\leq 1\)</span>. We know that complex models tend to have higher
+variance / uncertainty so as model complexity increases, the denominator
+<span class="arithmatex">\(\sigma_{\theta}\)</span> increases which decreases the Occam factor. We can
+roughly approximate the evidence for a specific model as the likelihood
+multiplied by the Occam factor. Thus, as model complexity increases, the
+evidence for a specific model decreases.</p>
+<p>::: big_idea
+We know that
+<span class="arithmatex">\(\text{Evidence} = \text{Likelihood } \times \text{ Occam Factor}\)</span>.
+Since the Occam Factor decreases as a function of the width of the
+prior, the <strong>Occam Factor is a complexity penalty</strong>.
+:::</p>
+<p>The Occam Factor also favors models with slightly higher posterior
+variance (or one where there is low required precision over the
+parameters <span class="arithmatex">\(\theta\)</span>).</p>
+<p>One way to interpret this is through loss surface geometry - if we
+believe that we are in an extremely steep valley of the surface of the
+loss function and that any perturbation of these parameters would
+immediately spike the loss, we have little reason to believe this is a
+good solution for out-of-distribution generalization (as the loss
+surface over OOD data could be somewhat different from the
+in-distribution data). Comparatively, if we are in a very gently-sloped
+loss valley, we'd expect that solution to generalize better.</p>
+<p>Consider two models <span class="arithmatex">\(M_a\)</span> and <span class="arithmatex">\(M_b\)</span> where <span class="arithmatex">\(M_b\)</span> is twice as complex as
+<span class="arithmatex">\(M_a\)</span>. Then, it has twice as wide a prior width. Let's say we feed both
+these models a lot of data so they converge onto the same posterior
+distribution (so they have the same posterior width). For the evidence
+for <span class="arithmatex">\(M_b\)</span> to be greater than <span class="arithmatex">\(M_a\)</span>, it must be the case that <span class="arithmatex">\(M_b\)</span> fits
+to the data twice as well as <span class="arithmatex">\(M_a\)</span>.</p>
+<p>When we compare two models and compute the MLE, it may be the case that
+one model has an extremely high likelihood given one very specific
+parameter setting. But any deviation from the maximum likelihood
+estimators immediately causes the likelihood to drop like a stone. This
+model has a high ranking by its MLE but when we integrate over the
+unnormalized posterior, it's not as high.</p>
+<p>The likelihood is not a probability density over the parameters - it is
+a probability density over the data.</p>
+<h2 id="flexibility">Flexibility<a class="headerlink" href="#flexibility" title="Permanent link">&para;</a></h2>
+<p>We believe that the world is, in some sense, infinitely complex. We will
+always be able to make our model more flexible to account for more
+nuance. In other words, we want our model to be flexible and expressive
+enough to express any hypothesis we believe to be possible.</p>
+<p>It is often believed that flexibility necessarily implies complexity.
+This is not the case. We can have models which are extremely flexible
+(i.e. can support many hypotheses) but have <strong>inductive biases</strong> which
+make them a priori more likely to support a certain subset of those
+hypotheses. Inductive biases in some sense speed up posterior
+contraction or how fast it takes to move the prior to the posterior
+while the support determines whether or not the model can even find the
+truth or just a point in the hypothesis space which is closest to the
+truth.</p>
+<p>Generally, we want <strong>soft inductive biases</strong> - these biases shouldn't
+constrain the model to be unable to express various hypotheses but
+should bias them towards certain hypotheses.</p>
+<p>Consider a convolutional neural network. We can recover a convolutional
+layer from a fully connected layer by constraining certain weights to be
+equivalent to one another and other weights to be zero. Let the set of
+weights which should be zero be <span class="arithmatex">\(w_{Z}\)</span> and the weights which should be
+equal to one another be <span class="arithmatex">\(w_{E}\)</span>. We can create a soft inductive bias in
+a feed-forward neural network which biases this network to act more like
+a CNN by redefining the loss function from only cross entropy to be:</p>
+<div class="arithmatex">\[\begin{equation}
+L = \text{CrossEntropy}(y \mid W) + \delta \sum_{w_{Z}} ||w_{Z}||^2 + \alpha \sum_{w_{E_{ij}}} ||w_{E_i} - w_{E_j}||^2
+\end{equation}\]</div>
+<p>There are reasons not to do this - namely efficiency gains and hardware
+constraints. But, were those not an issue, this may be a better way to
+model in principle.</p>
+<figure id="fig:induct" data-latex-placement="htp">
+<img src="Images/inductive_biases.png" style="width:10cm" />
+<figcaption>Inductive Biases and Support</figcaption>
+</figure>
+
+<figure id="fig:contract" data-latex-placement="htp">
+<img src="Images/contraction.png" style="width:14cm" />
+<figcaption>Inductive Biases Control Convergence</figcaption>
+</figure>
+
+<h3 id="occams-asymptote">Occam's Asymptote<a class="headerlink" href="#occams-asymptote" title="Permanent link">&para;</a></h3>
+<p>One may argue that Occam's Razor contradicts the idea that flexibility
+and complexity need not trade off. After all, Occam's razor includes an
+automatic complexity penalty. Indeed, this seems to empirically be the
+case.</p>
+<p>Say we're trying to fit a highly complex dataset through polynomial
+regression. We place an isotropic prior on the weights,
+<span class="arithmatex">\(p(\mathbf{w}) = \mathcal{N}(0, \sigma^2 I)\)</span>. Then, we'll see that
+marginal likelihood does exhibit a sort of Occam's Hill with respect to
+the number of terms in the polynomial.</p>
+<p>However, we have to ask in our prior, do we really believe that each
+term explains the data equally well? If we think the model has a
+generally linear or quadratic trend, we could weight those terms higher
+when compared to the <em>nonic</em> or <span class="arithmatex">\(9\)</span>th order term. So we can place an
+<em>anisotropic prior</em>, <span class="arithmatex">\(p(\mathbf{w}_i) \sim \mathcal{N}(0, \sigma^{-i})\)</span>
+on the parameters. This gives us <strong>Occam's Asymptote</strong> which shows that
+the likelihood of the data generally increases with the order of the
+model. This shows that flexibility need not tradeoff with simplicity -
+this polynomial model is very flexible but has inductive biases towards
+simplicity.</p>
+<figure id="fig:hill" data-latex-placement="htp">
+<img src="Images/occam_asymptote.png" style="width:13cm" />
+<figcaption>Occam’s Hill and Asymptote</figcaption>
+</figure>
+
+<h2 id="probabilistic-pca">Probabilistic PCA<a class="headerlink" href="#probabilistic-pca" title="Permanent link">&para;</a></h2>
+<h1 id="probabilistic-graphical-models">Probabilistic Graphical Models<a class="headerlink" href="#probabilistic-graphical-models" title="Permanent link">&para;</a></h1>
+<h2 id="conditional-independence">Conditional Independence<a class="headerlink" href="#conditional-independence" title="Permanent link">&para;</a></h2>
+<p>Denote the statement \"<span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> are conditionally independent on
+<span class="arithmatex">\(V\)</span>\" as <span class="arithmatex">\(X \perp \!\!\! \perp Y \mid V\)</span>. By definition, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+\label{eq:pred_ci}
+X \perp \!\!\! \perp Y \mid V \iff p(X \mid Y, V) = p(X \mid V)
+\end{equation}\]</div>
+<p>when <span class="arithmatex">\(p(Y, V) &gt; 0\)</span>. This is the definition of <strong>conditional
+independence</strong>.</p>
+<p>Additionally, $<span class="arithmatex">\(\begin{equation}
+\label{eq:indep_c}
+X \perp \!\!\! \perp Y \mid V \iff p(X, V \mid V) = p(X \mid V) p(Y \mid V)
+\end{equation}\)</span>$ This is an extension of the product rule where
+everything is conditioned on <span class="arithmatex">\(V\)</span>.</p>
+<p><strong>Marginal Independence</strong> is essentially conditional independence when
+we're conditioning on the joint. $<span class="arithmatex">\(\begin{equation}
+X \perp \!\!\! \perp Y \iff X \perp \!\!\! \perp Y \mid \emptyset \iff p(X, Y) = p(X) \ p(Y)
+\end{equation}\)</span>$ Some examples of conditional independencies:</p>
+<ol>
+<li>
+<p>Amount of Speeding Fine <span class="arithmatex">\(\perp \!\!\! \perp\)</span> Car Brand <span class="arithmatex">\(\mid\)</span> Speed.</p>
+<p>One could predict speeding fine given the car brand on as certain
+cars are often driven faster than other cars. Recall
+<span class="arithmatex">\(X \perp \!\!\! \perp Y \mid V \iff p(X \mid Y, V) = p(X \mid V)\)</span>.
+Once we know the speed of the car, the car type does not give
+additional information about the fine.</p>
+</li>
+<li>
+<p>Lung Cancer <span class="arithmatex">\(\perp \!\!\! \perp\)</span> Yellow Teeth <span class="arithmatex">\(\mid\)</span> Smoking.</p>
+</li>
+<li>
+<p>Let <span class="arithmatex">\((p, v, a)\)</span> be position, velocity, and acceleration. Then,
+    <span class="arithmatex">\((p, v)_{t + 1} \perp \!\!\! \perp(p, v)_{t - 1} \mid (p, v, a)_{t}\)</span>.</p>
+</li>
+<li>
+<p>Child's Genes <span class="arithmatex">\(\perp \!\!\! \perp\)</span> Grandparent's Genes <span class="arithmatex">\(\mid\)</span>
+    Parent's Genes</p>
+</li>
+</ol>
+<p>A pattern is beginning to reveal itself. If the variable conditioned on
+somehow loosely \"interrupts\" the connection between two variables,
+then those variables could be conditionally independent.</p>
+<h3 id="information-theory-perspective">Information Theory Perspective<a class="headerlink" href="#information-theory-perspective" title="Permanent link">&para;</a></h3>
+<p>One way to view conditional independence is through <strong>information
+theory</strong>.</p>
+<p>One way of interpreting <span class="arithmatex">\((\ref{eq:pred_ci})\)</span> is that if we are trying to
+predict <span class="arithmatex">\(X\)</span> from <span class="arithmatex">\(Y\)</span> and we already know <span class="arithmatex">\(Z\)</span>, all of the predictive
+power from <span class="arithmatex">\(Y\)</span> is contained in the predictive power from <span class="arithmatex">\(Z\)</span>.</p>
+<p>First, <strong>mutual information</strong> is defined as: $<span class="arithmatex">\(\begin{equation}
+    I(X ; Y) = \sum_{x, y} p(x, y) \log \left ( \frac{p(x, y)}{p(x) p(y)}  \right )
+\end{equation}\)</span>$</p>
+<p>Mutual information can be thought of as the information gained (in bits
+or other units) about some random variable <span class="arithmatex">\(X\)</span> upon observing <span class="arithmatex">\(Y\)</span> and
+vice versa.</p>
+<p>The chain rule of mutual information states:</p>
+<div class="arithmatex">\[\begin{equation}
+I(X ; Y, Z) = I(X ; Z) + I(X ; Y \mid Z)
+\end{equation}\]</div>
+<p>But if <span class="arithmatex">\(X \perp \!\!\! \perp Y \mid Z\)</span>, then we have: $<span class="arithmatex">\(\begin{equation}
+I(X ; Y \mid Z) = \sum_{x, y} p(x, y \mid z) \log \left ( \frac{p(x, y \mid z)}{p(x \mid z) p(y \mid z)}  \right )
+\end{equation}\)</span>$</p>
+<p>But by equation <span class="arithmatex">\((\ref{eq:indep_c})\)</span>, we have:
+<span class="arithmatex">\(p(x, y \mid z) = p(x \mid z) p(y \mid z)\)</span>. So <span class="arithmatex">\(I(X ; Y \mid Z) = 0\)</span>. In
+turn, <span class="arithmatex">\(I(X; Y, Z) = I(X ; Z)\)</span>. So all of the information gain about <span class="arithmatex">\(X\)</span>
+given both <span class="arithmatex">\(Y\)</span> and <span class="arithmatex">\(Z\)</span> are observed reduces to the information gain
+about <span class="arithmatex">\(X\)</span> just given <span class="arithmatex">\(Z\)</span>.</p>
+<h2 id="bayesian-networks">Bayesian Networks<a class="headerlink" href="#bayesian-networks" title="Permanent link">&para;</a></h2>
+<p><strong>Bayesian Networks</strong> or <strong>Directed Graphical Model</strong> represents a joint
+distribution through a directed graph.</p>
+<p>For example, <span class="arithmatex">\(p(a, b, c) = p(c \mid a, b) p(b \mid a) p(a)\)</span>. In
+graphical form, we would have an edge going from <span class="arithmatex">\(a\)</span> to <span class="arithmatex">\(b\)</span> and <span class="arithmatex">\(c\)</span> and
+an edge going from <span class="arithmatex">\(b\)</span> to <span class="arithmatex">\(c\)</span>. So <strong>edges represent dependencies</strong>.</p>
+<p>Any joint distribution of <span class="arithmatex">\(K\)</span> random variables can be factorized through
+its graphical representation as follows: $<span class="arithmatex">\(\begin{equation}
+p(\mathbf{x}) = \prod_{k = 1}^K p(x_k \mid \text{parents}(x_k))
+\end{equation}\)</span>$ This emphasizes that we are conditioning on the joint
+distribution of the parents.</p>
+<h3 id="tail-tail">Tail-Tail<a class="headerlink" href="#tail-tail" title="Permanent link">&para;</a></h3>
+<figure id="fig:tt" data-latex-placement="htp">
+<img src="Images/tail-tail.png" style="width:6cm" />
+<figcaption>Tail-Tail</figcaption>
+</figure>
+
+<p>First, let's test for marginal independence. Recall <span class="arithmatex">\(a, b\)</span> are
+marginally independent iff <span class="arithmatex">\(p(a, b) = p(a) p(b)\)</span>. Let's begin with the
+left-hand side of that equation (which we can achieve by
+marginalization). $<span class="arithmatex">\(\begin{align*}
+    p(a, b) &amp;= \int_c p(a, b, c) \ dc \\
+    &amp;= \int_c p(a \mid c) \ p(b \mid c) \ p(c) \ dc \\
+    &amp;\neq p(a) p(b) \\
+    &amp;\implies a %
+  \mathpalette%
+  \mathrel{%
+    \rlap{%
+      \settowidth\dimen@{\)</span>\m@th\perp !!! \perp{b}<span class="arithmatex">\(}%
+      \kern.5\dimen@
+      \settowidth\dimen@{\)</span>\m@th\perp !!! \perp=$}%
+      \kern-.5\dimen@
+      <span class="arithmatex">\(\m@th\perp \!\!\! \perp\not\)</span>%
+    }%
+    {b}%
+  }%
+ \mid \emptyset
+\end{align*}$$</p>
+<p>So they are not marginally independent. Next, let's test for conditional
+independence on <span class="arithmatex">\(c\)</span>. Recall, <span class="arithmatex">\(p(a, b \mid c) = p(a \mid c) p(b \mid c)\)</span>
+is one corollary of conditional independence. Recall our definition:
+$<span class="arithmatex">\(\begin{align*}
+p(a, b \mid c) &amp;= \frac{p(a, b, c)}{p(c)} \\
+&amp;= \frac{p(a \mid c) p(b \mid c) p(c)}{p(c)} \\
+&amp;= p(a \mid c) p(b \mid c) \\
+&amp;\implies a \perp \!\!\! \perp b \mid c
+\end{align*}\)</span>$</p>
+<h3 id="tail-head">Tail-Head<a class="headerlink" href="#tail-head" title="Permanent link">&para;</a></h3>
+<figure id="fig:th" data-latex-placement="htp">
+<img src="Images/tail-head.png" style="width:8cm" />
+<figcaption>Tail-Head</figcaption>
+</figure>
+
+<p>First, test for marginal independence. $<span class="arithmatex">\(\begin{align*}
+    p(a, b) &amp;= \int_c p(a, b, c) \ dc \\
+    &amp;= \int_c p(b \mid c) p(c \mid a) p(a) \ dc \\
+    &amp;\neq p(a) p(b) \\
+    &amp;\implies a %
+  \mathpalette%
+  \mathrel{%
+    \rlap{%
+      \settowidth\dimen@{\)</span>\m@th\perp !!! \perp{b}<span class="arithmatex">\(}%
+      \kern.5\dimen@
+      \settowidth\dimen@{\)</span>\m@th\perp !!! \perp=$}%
+      \kern-.5\dimen@
+      <span class="arithmatex">\(\m@th\perp \!\!\! \perp\not\)</span>%
+    }%
+    {b}%
+  }%
+ \mid \emptyset
+\end{align*}$$</p>
+<p>Next, let's test for conditional independence on <span class="arithmatex">\(c\)</span>. First,
+intuitively, they should be independent as <span class="arithmatex">\(c\)</span> \"interrupts\" <span class="arithmatex">\(a\)</span> and
+<span class="arithmatex">\(b\)</span>. So, $<span class="arithmatex">\(\begin{align*}
+    p(a, b \mid c) &amp;= \frac{p(a, b, c)}{p(c)} \\
+    &amp;= \frac{p(b \mid c) p(c \mid a) p(a)}{p(c)} \\
+    &amp;= p(b | c) p(a | c) \\
+    &amp;\implies a \perp \!\!\! \perp b \mid c
+\end{align*}\)</span>$</p>
+<h3 id="head-head">Head-Head<a class="headerlink" href="#head-head" title="Permanent link">&para;</a></h3>
+<figure id="fig:hh" data-latex-placement="htp">
+<img src="Images/head-head.png" style="width:8cm" />
+<figcaption>Head-Head</figcaption>
+</figure>
+
+<p>First, test for marginal independence. $<span class="arithmatex">\(\begin{align*}
+    p(a, b) &amp;= \int_c p(a, b, c) \ dc \\
+    &amp;= \int_c p(c \mid a, b) p(a) p(b) \ dc \\
+    &amp;= p(a) p(b) \int_c p(c \mid a, b) \ dc \\
+    &amp;= p(a) p(b)
+\end{align*}\)</span>$</p>
+<p>So <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> are marginally independent.</p>
+<p>Next, test for conditional independence. $<span class="arithmatex">\(\begin{align*}
+p(a, b \mid c) &amp;= \frac{p(a, b, c)}{p(c)} \\
+&amp;= \frac{p(a) p(b) p(c \mid a,b)}{p(c)} \\
+&amp;\implies a %
+  \mathpalette%
+  \mathrel{%
+    \rlap{%
+      \settowidth\dimen@{\)</span>\m@th\perp !!! \perp{b}<span class="arithmatex">\(}%
+      \kern.5\dimen@
+      \settowidth\dimen@{\)</span>\m@th\perp !!! \perp=$}%
+      \kern-.5\dimen@
+      <span class="arithmatex">\(\m@th\perp \!\!\! \perp\not\)</span>%
+    }%
+    {b}%
+  }%
+ \mid c
+\end{align*}$$</p>
+<p>Observing <span class="arithmatex">\(c\)</span> creates dependencies. This is called <em>explaining away</em>.</p>
+<p>For example, the sprinkler and the rain are obviously independent. If
+the sprinkler is on, that doesn't tell you anything about the rain and
+vice versa. However, if there's water on the ground and you know the
+sprinkler was on, you might think its less likely that it was raining.
+Again, this corresponds to <span class="arithmatex">\((\ref{eq:pred_ci})\)</span>.</p>
+<h2 id="d-separation">D-separation<a class="headerlink" href="#d-separation" title="Permanent link">&para;</a></h2>
+<p><span class="arithmatex">\(X \perp \!\!\! \perp Y \mid V\)</span> if <span class="arithmatex">\(V\)</span> <em>d-separates</em> <span class="arithmatex">\(X\)</span> from <span class="arithmatex">\(Y\)</span>. The
+\"d\" stands for dependence.</p>
+<p><span class="arithmatex">\(V\)</span> d-separates <span class="arithmatex">\(X\)</span> from <span class="arithmatex">\(Y\)</span> if every undirected path from <span class="arithmatex">\(X\)</span> to <span class="arithmatex">\(Y\)</span> is
+blocked by <span class="arithmatex">\(V\)</span>. A path from <span class="arithmatex">\(X\)</span> to <span class="arithmatex">\(Y\)</span> is blocked by <span class="arithmatex">\(V\)</span> if there is a
+node <span class="arithmatex">\(W\)</span> on the path such that:</p>
+<ol>
+<li>
+<p><span class="arithmatex">\(W\)</span> is not observed (i.e. <span class="arithmatex">\(W \notin V\)</span>) and there is a head-to-head
+    model around <span class="arithmatex">\(W\)</span> (i.e. <span class="arithmatex">\(\rightarrow W \leftarrow\)</span>).</p>
+</li>
+<li>
+<p><span class="arithmatex">\(W \in V\)</span> and there is a head-tail or tail-tail model.
+    <span class="arithmatex">\(\rightarrow W \rightarrow\)</span>, <span class="arithmatex">\(\leftarrow W  \rightarrow\)</span>.</p>
+</li>
+</ol>
+<p>Here's an algorithm to determine d-separation between random variables
+given a set of \"givens\".</p>
+<ol>
+<li>
+<p>Draw the ancestral graph of all variables mentioned in the
+    expression.</p>
+</li>
+<li>
+<p>Draw an edge between each pair of variables with a common child
+    (marry the parents).</p>
+</li>
+<li>
+<p>Replace directed edges with undirected edges.</p>
+</li>
+<li>
+<p>Delete givens and edges</p>
+</li>
+<li>
+<p>If the variables are disconnected (there is no path between them),
+    they are independent. If not, they are not necessarily.</p>
+</li>
+</ol>
+<p>Directed graphs offer information about causal relationships.</p>
+<h2 id="markov-random-fields">Markov Random Fields<a class="headerlink" href="#markov-random-fields" title="Permanent link">&para;</a></h2>
+<p><strong>Markov Random Fields</strong> or <strong>Undirected Graphical Models</strong> are another
+common type of graphical model. Unlike Bayesian networks, they are
+undirected and can have cycles.</p>
+<p>In a UGM, the joint distribution can be written as a product of factors
+over maximal cliques. $<span class="arithmatex">\(\begin{equation}
+    p(\mathbf{x}) = \frac{1}{Z} \prod_j g_j (\mathbf{x} c_j)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    Z = \sum_x \prod_j g_j( \mathbf{x} c_j)
+\end{equation}\)</span>$</p>
+<p>For example, if we have the graph
+<span class="arithmatex">\(G = (\{A, B, C, D, E\}, \{(A, C), (C, B), (B, D), (C, D), (C, E), (D, E)\})\)</span>,
+then
+<span class="arithmatex">\(p(A, B, C, D, E) = \frac{1}{Z} g_1(A, C) g_2(B, C, D) g_3(C, E, D)\)</span>.
+Here <span class="arithmatex">\((A, C)\)</span>, <span class="arithmatex">\((B, C, D), (C, E, D)\)</span> are all maximal cliques.</p>
+<p>Here <span class="arithmatex">\(Z\)</span> is a sum over all possible values <span class="arithmatex">\(x \in \R^5\)</span> for the
+joint distribution <span class="arithmatex">\((A, B, C, D, E)\)</span>.</p>
+<p>Conditional Independence in UGMs is a bit easier. Basically,
+<span class="arithmatex">\(X \perp \!\!\! \perp Y \mid V\)</span> if every path between <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>
+contains some node <span class="arithmatex">\(v \in V\)</span>.</p>
+<h2 id="factor-graphs">Factor Graphs<a class="headerlink" href="#factor-graphs" title="Permanent link">&para;</a></h2>
+<p>Circles in a factor graph represent random variables and filled dots
+represent factors. The definition of conditional independence is the
+same.</p>
+<h1 id="approximate-inference">Approximate Inference<a class="headerlink" href="#approximate-inference" title="Permanent link">&para;</a></h1>
+<p>So far, we've been doing exact inference. However, deriving analytic
+expressions only works with the nicest of models (linear Gaussian) due
+to the high-dimensional integrals involved. For more complex models, we
+want to do <strong>approximate inference</strong> where we approximate integrals
+through sums.</p>
+<h2 id="laplace-approximation">Laplace Approximation<a class="headerlink" href="#laplace-approximation" title="Permanent link">&para;</a></h2>
+<p>The idea behind a Laplace approximation is to take a well-behaved
+unimodal function and approximate it with a Gaussian distribution.</p>
+<p>Say we have some unnormalized probability distribution <span class="arithmatex">\(P^*(x)\)</span> with a
+peak around some point <span class="arithmatex">\(x_0\)</span>. We want to figure out the partition
+function (normalizing constant of <span class="arithmatex">\(P^*(x)\)</span>) which we'll write as</p>
+<div class="arithmatex">\[\begin{equation}
+    Z_p = \int P^*(x) \ dx
+\end{equation}\]</div>
+<p>We can Taylor expand the logarithm of <span class="arithmatex">\(P^*(x)\)</span> around this peak.</p>
+<div class="arithmatex">\[\begin{equation}
+    \ln P^*(x) \approx \ln P^*(x_0) + \left [ \frac{\partial}{\partial x} \ln P^*(x) \right ]_{x_0} (x - x_0) + \left [ \frac{\partial^2}{\partial x^2} \ln P^*(x) \right ]_{x_0} \frac{(x - x_0)^2}{2}
+\end{equation}\]</div>
+<p>Since <span class="arithmatex">\(P^*(x)\)</span> has a peak at <span class="arithmatex">\(x_0\)</span>, it's first partial derivative will
+be <span class="arithmatex">\(0\)</span>. So we now have:</p>
+<div class="arithmatex">\[\begin{equation}
+    \ln P^*(x) \approx \ln P^*(x_0) + \left [ \frac{\partial^2}{\partial x^2} \ln P^*(x) \right ]_{x_0} \frac{(x - x_0)^2}{2}
+\end{equation}\]</div>
+<p>Then, we have: $<span class="arithmatex">\(\begin{equation}
+    P^*(x) \approx Q^*(x) = P^*(x_0) \exp \left \{ \left [\frac{\partial^2}{\partial x^2} \ln P^*(x) \right ]_{x_0} \frac{(x - x_0)^2}{2} \right \}
+\end{equation}\)</span>$</p>
+<p>Define <span class="arithmatex">\(c\)</span> to be the negative of the second derivative term. We can
+write the normalizing constant as roughly:</p>
+<div class="arithmatex">\[\begin{equation}
+    Z_p \approx Z_q = P^*(x_0) \int \exp \left \{ -\frac{c}{2} (x - x_0)^2 \right \} \ dx
+\end{equation}\]</div>
+<p>In other words, <span class="arithmatex">\(c\)</span> is the precision.</p>
+<div class="arithmatex">\[\begin{equation}
+    Z_q = P^*(x_0) \sqrt{\frac{2 \pi}{c}}
+\end{equation}\]</div>
+<p>This can be generalized into the multi-variate case. Define:</p>
+<div class="arithmatex">\[H_{ij} = - \frac{\partial}{\partial x_j x_j} P^*(\mathbf{x}) |_{\mathbf{x_0}}\]</div>
+<p>Then, we have:</p>
+<div class="arithmatex">\[\begin{align}
+\ln P^*(\mathbf{x}) &amp;\approx \ln P^*(\mathbf{x_0}) - \frac{1}{2} (\mathbf{x} - \mathbf{x}_0)^T \mathbf{H} (\mathbf{x} - \mathbf{x_0}) \\
+P^*(\mathbf{x}) \approx Q^*(\mathbf{x}) &amp;= P^*(\mathbf{x_0}) \exp \left \{ - \frac{1}{2} (\mathbf{x} - \mathbf{x_0})^T \mathbf{H} (\mathbf{x} - \mathbf{x_0})   \right \} \\
+Z_P \approx Z_Q &amp;= P^*(\mathbf{x}_0) \sqrt{\frac{2 \pi}{\det \mathbf{H}}}
+\end{align}\]</div>
+<h2 id="monte-carlo">Monte Carlo<a class="headerlink" href="#monte-carlo" title="Permanent link">&para;</a></h2>
+<p><strong>Simple Monte Carlo</strong> helps us approximate quantities of interest like
+expectation by sampling from distributions. Let <span class="arithmatex">\(x^{(i)} \sim p(x)\)</span>.
+Then, we have: $<span class="arithmatex">\(\begin{equation}
+    E_p[f(x)] = \int f(x) p(x) \ dx
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+\label{eq:smc}
+    \approx \frac{1}{J} \sum_{j = 1}^J f(x^{(j)})
+\end{equation}\)</span>$</p>
+<p>Computing expectations of distributions is very helpful - for example,
+in computing the predictive distribution, we can write:</p>
+<div class="arithmatex">\[\begin{equation}
+    p(y_* \mid \mathcal{D}) = E_{\mathbf{w} \mid \mathcal{D}} [p(y \mid x, \mathbf{w})] = \int p(y \mid x, \mathbf{w}) p(\mathbf{w} \mid \mathcal{D}) d\mathbf{w}
+\end{equation}\]</div>
+<p>First, simple Monte Carlo gives an <strong>unbiased estimator</strong> of the mean.
+To see this, just take the expectation of
+(<a href="#eq:smc" reference="eq:smc" reference-type="ref">[eq:smc]</a>).
+$<span class="arithmatex">\(\begin{align}
+    E \left [ \frac{1}{J} \sum_{j = 1}^J f(x^{(j)}) \right ] &amp;= \frac{1}{J} \sum_{j = 1}^J E[f(x^{(j)}] \\
+    &amp;= \frac{1}{J} \cdot J \cdot E_p[f(x)] \\
+    &amp;= E_p[f(x)]
+\end{align}\)</span>$</p>
+<p>However, it has a terrible <strong>rate of convergence</strong>. Suppose that the
+<span class="arithmatex">\(x^{(j)}\)</span> are independent (making them i.i.d.). We want to compute the
+variance of the estimator given by
+(<a href="#eq:smc" reference="eq:smc" reference-type="ref">[eq:smc]</a>). Where
+<span class="arithmatex">\(\sigma^2\)</span> is the variance of the distribution,</p>
+<div class="arithmatex">\[\begin{align}
+    \mathop{\mathrm{Var}}(\frac{1}{J} \sum_{j = 1}^J f(x^{(j)}) &amp;= \frac{1}{J^2} \sum_{j = 1}^J \mathop{\mathrm{Var}}[f(x^{(j)})] \\
+    &amp;= \frac{\sigma^2}{J}
+\end{align}\]</div>
+<p>The <strong>standard error</strong> of this estimator is the standard deviation of
+its sample distribution. So the standard error is roughly
+<span class="arithmatex">\(\frac{\sigma}{\sqrt{J}}\)</span>. So if we want to increase the precision by a
+factor of <span class="arithmatex">\(N\)</span>, we need <span class="arithmatex">\(N^2\)</span> samples. This is a really slow rate of
+convergence!</p>
+<p>If Monte Carlo is so slow, why do we use it?</p>
+<p>We use Monte Carlo because it (generally) does not suffer from the curse
+of dimensionality. As an alternative to Monte Carlo, consider
+<strong>quadrature</strong> or numerical integration. Say we have a line with <span class="arithmatex">\(10\)</span>
+points on it. To find the mean over these <span class="arithmatex">\(10\)</span> points, we only need to
+perform <span class="arithmatex">\(10\)</span> evaluations. However, if we extend this grid into
+higher-dimensional space, the number of evaluations we perform increases
+at a polynomial rate. For example, in <span class="arithmatex">\(10\)</span>-dimensional space, we would
+need to perform <span class="arithmatex">\(10^{10}\)</span> evaluations.</p>
+<p>Monte Carlo is not a particularly good method. It also is often the only
+solution that we have. Often times, it is not hard to compute the
+unnormalized probability density of some value but the normalizing
+coefficient (partition function) is extremely hard to compute. For
+example, in Bayes Rule, we can compute the unnormalized posterior
+<span class="arithmatex">\(\Tilde{p}(\bm{\theta} \mid \mathcal{D}) = \mathbf{Z} \cdot p(\theta \mid \mathcal{D}), \mathbf{Z} = p(\mathcal{D})\)</span>.
+When we can compute the unnormalized posterior and have some
+\"relative\" distribution <span class="arithmatex">\(q(x)\)</span> to sample from, we often can use these
+techniques to sample from <span class="arithmatex">\(p(x)\)</span>.</p>
+<h2 id="sampling-methods">Sampling Methods<a class="headerlink" href="#sampling-methods" title="Permanent link">&para;</a></h2>
+<h3 id="inverse-transform">Inverse Transform<a class="headerlink" href="#inverse-transform" title="Permanent link">&para;</a></h3>
+<p>If we know the inverse CDF of some distribution, then we can sample
+randomly from that distribution by using transformed samples from a
+uniform distribution.</p>
+<p>One characteristic of the uniform distribution is that the CDF is just
+the sample. Suppose we are sampling uniformly from <span class="arithmatex">\(\text{Unif}[0, 1]\)</span>.</p>
+<p>Then, the CDF is:</p>
+<div class="arithmatex">\[\begin{equation}
+    F(x) = \int_{a}^x \frac{1}{b - a} \ dt = \left [ \frac{t}{b - a} \right ]_{a}^x = \frac{x - a}{b - a}
+\end{equation}\]</div>
+<p>where <span class="arithmatex">\(a = 0\)</span>, <span class="arithmatex">\(b = 1\)</span>, <span class="arithmatex">\(F(x) = x\)</span>. Suppose <span class="arithmatex">\(U \sim \text{Unif}[0, 1]\)</span>.</p>
+<p>Then, for some distribution <span class="arithmatex">\(X\)</span> with inverse CDF <span class="arithmatex">\(F^{-1}\)</span>, we have
+<span class="arithmatex">\(F^{-1}(U) = Y\)</span>. We show this by showing that the CDF of <span class="arithmatex">\(F^{-1}(U)\)</span> is
+the same as the CDF of <span class="arithmatex">\(X\)</span>.</p>
+<div class="arithmatex">\[\begin{equation}
+    p(F^{-1}(U) \leq X) = p(U \leq F(X)) = F(X)
+\end{equation}\]</div>
+<p>Why does this work? If <span class="arithmatex">\(F\)</span> takes in a value and outputs the probability
+of getting a sample with a smaller value, <span class="arithmatex">\(F^{-1}\)</span> takes in a
+probability (which is on <span class="arithmatex">\(\text{Unif}[0, 1]\)</span>) and outputs values (or
+samples). These samples are distributed accordingly. If we think of the
+CDF of a Gaussian distribution, most of the probability density is
+concentrated around the mean. So the CDF will \"jump\" near the mean,
+going from a low value to a high value. Say we we sample uniformly from
+<span class="arithmatex">\([0, 1]\)</span> on the y-axis and walk rightwards until we hit the CDF curve,
+and then go straight down. We're most likely to hit the CDF curve along
+the mostly vertical span which, on the <span class="arithmatex">\(x\)</span>-axis, constitutes sample
+points near the mean.</p>
+<p>This is very nice but requires knowing <span class="arithmatex">\(F^{-1}\)</span> of the distribution we
+wish to sample from which is burdensome.</p>
+<h3 id="rejection-sampling">Rejection Sampling<a class="headerlink" href="#rejection-sampling" title="Permanent link">&para;</a></h3>
+<p><strong>Rejection sampling</strong> is essentially sampling from some
+easy-to-sample-from <strong>proposal distribution</strong> <span class="arithmatex">\(q(x)\)</span> which \"covers\"
+our target distribution <span class="arithmatex">\(\Tilde{p}(x)\)</span>. Specifically, we want
+<span class="arithmatex">\(\Tilde{p}(x) \leq k q(x)\)</span> for all <span class="arithmatex">\(x\)</span>.</p>
+<p>(1) Sample <span class="arithmatex">\(x_0 \sim k q(x)\)</span>.</p>
+<p>(2) Sample <span class="arithmatex">\(y_0 \sim \text{Uniform}[0, kq(x_0)]\)</span>.</p>
+<p>(3) Accept <span class="arithmatex">\(x_0\)</span> if <span class="arithmatex">\(y_0 \leq \Tilde{p}(x_0)\)</span></p>
+<p>Basically, we know and can sample from <span class="arithmatex">\(k q(x)\)</span>. By only sampling from
+the subset of <span class="arithmatex">\(k q(x)\)</span> corresponding to <span class="arithmatex">\(\Tilde{p}(x)\)</span> in proportion to
+the height of <span class="arithmatex">\(\Tilde{p}(x)\)</span>, we can drawn samples proportionally to
+<span class="arithmatex">\(p(x)\)</span>.</p>
+<p>Rejection Sampling is a <strong>exact-sampling procedure</strong> which means the
+samples it draws exactly follow the target probability distribution.</p>
+<p>Naturally, the proposal distribution must be chosen well and the
+constant <span class="arithmatex">\(k\)</span> must be chosen well. However, this method suffers from the
+curse of dimensionality in that the reject rate increases with the
+dimension. The accept rate can be computed as the fraction of the area
+occupied by <span class="arithmatex">\(\Tilde{p}(x)\)</span> divided by the total are from which we are
+sampling. So we have</p>
+<div class="arithmatex">\[\begin{equation}
+    p(\text{Accept}) = \frac{\int \Tilde{p}(x) \ dx}{\int k q(x) \ dx} = \frac{\int \Tilde{p}(x)}{k}
+\end{equation}\]</div>
+<p>Now assume that <span class="arithmatex">\(\Tilde{p}(x)\)</span> is normalized and that both distributions
+are multi-variate Gaussians, i.e.
+<span class="arithmatex">\(q(x) \sim \mathcal{N}(\mu, \sigma_q^{\frac{d}{2}} I ), p(x) \sim \mathcal{N}(\mu, \sigma_p^{\frac{d}{2}} I)\)</span>
+and <span class="arithmatex">\(\sigma_q^{\frac{d}{2}} \geq \sigma_p^{\frac{d}{2}}\)</span>. Then, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    p(\text{Accept}) = \frac{\int p(x)}{\int q(x)} = \frac{(2 \pi \sigma_p^2)^d}{(2 \pi \sigma_q^2)^d} = \frac{\sigma_p^{2d}}{\sigma_q^{2d}} \implies k = \left ( \frac{\sigma_q}{\sigma_p} \right )^D
+\end{equation}\]</div>
+<p>As <span class="arithmatex">\(D\)</span> increases to many dimensions (i.e. if we want to sample from the
+posterior distribution of some neural network), the probability of
+acceptance decreases very quickly.</p>
+<h3 id="importance-sampling">Importance Sampling<a class="headerlink" href="#importance-sampling" title="Permanent link">&para;</a></h3>
+<p>One could view rejection sampling as wasteful given that it discards
+many samples. <strong>Importance sampling</strong> gives us a very flexible method
+for dealing with this problem by essentially assigning weights to
+samples.</p>
+<p>We can write: $<span class="arithmatex">\(\begin{align}
+    \int f(x) p(x) \ dx &amp;= \int f(x) \frac{p(x)}{q(x)} q(x) \ dx \\
+    &amp;\approx \frac{1}{J} \sum_{j = 1}^J \frac{p(x^{(j)}}{q^{(j)}} f(x^{(j)} \\
+    E_p[f(x)] &amp;\approx E_q[f(x) w(x)], w(x) = \frac{p(x)}{q(x)}
+\end{align}\)</span>$</p>
+<p>Basically, the weights are related to how far the sample's probability
+density is from the boundary between <span class="arithmatex">\(p(x)\)</span> and <span class="arithmatex">\(q(x)\)</span>.</p>
+<p>It is not necessary that <span class="arithmatex">\(q(x)\)</span> be bigger than <span class="arithmatex">\(p(x)\)</span> for all <span class="arithmatex">\(x\)</span>.</p>
+<p>The weakness of this method is that the <strong>proposal distribution</strong> must
+be chosen extremely carefully.</p>
+<h3 id="ancestral-sampling">Ancestral Sampling<a class="headerlink" href="#ancestral-sampling" title="Permanent link">&para;</a></h3>
+<p><strong>Ancestral Sampling</strong> is essentially sampling from a Bayes net. We have
+some joint distribution which we specify a partial ordering on.</p>
+<div class="arithmatex">\[\begin{equation}
+    p(a, b, c, d) = p(a) p(b) p(c \mid a, b) p(d \mid c)
+\end{equation}\]</div>
+<p>The algorithm is extremely simple:</p>
+<p>(1) Sample from the marginal distributions.</p>
+<p>(2) Conditioned on the nodes parent, sample from the nodes</p>
+<p>This eventually gives us a sample from the joint distribution.</p>
+<h2 id="mcmc">MCMC<a class="headerlink" href="#mcmc" title="Permanent link">&para;</a></h2>
+<h3 id="markov-chains">Markov Chains<a class="headerlink" href="#markov-chains" title="Permanent link">&para;</a></h3>
+<p>A <strong>Markov Chain</strong> is a stochastic process <span class="arithmatex">\(X_0, X_1, X_2, \dots\)</span> where
+each <span class="arithmatex">\(X_i\)</span> is a random variable.</p>
+<p>The <strong>state</strong> of a Markov chain at time <span class="arithmatex">\(t\)</span> is the value of <span class="arithmatex">\(X_t\)</span>.</p>
+<p>The <strong>state space</strong> of a Markov Chain is the set of values that each
+<span class="arithmatex">\(X_t\)</span> can possible take.</p>
+<p>A <strong>trajectory</strong> of a Markov Chain is a specific realization of the
+stochastic process.</p>
+<p>The <strong>Markov property</strong> states that <span class="arithmatex">\(X_{t + 1}\)</span> depends only on <span class="arithmatex">\(X_{t}\)</span>
+and not on <span class="arithmatex">\(X_{t - 1}, \dots, X_1, X_0\)</span>. Mathematically,
+<span class="arithmatex">\(p(X_{t + 1} = s \mid X_{t} = s_t, X_{t - 1} = s_{t - 1}, \dots, X_0 = s_0) = p(X_{t + 1} = s \mid X_t = s_t)\)</span>.</p>
+<p>The state space of a Markov Chain can be represented by a directed graph
+where edges represent the probability of moving from one state to
+another. The outgoing edges from one state must sum to <span class="arithmatex">\(1\)</span>. This is
+called a <strong>transition diagram</strong>. You can think of a Markov Chain
+trajectory as a path through this graph. A Markov Chain can also be
+described in terms of its <strong>transition matrix</strong> where the rows index the
+current state <span class="arithmatex">\(X_t\)</span> and the columns index the next state <span class="arithmatex">\(X_{t + 1}\)</span>. So
+the rows of a transition matrix must sum to unity.</p>
+<p>Specifically, for some transition matrix <span class="arithmatex">\(\mathbf{P}\)</span>, we have
+<span class="arithmatex">\(\mathbf{P}_{ij} = p_{X_1 \mid X_0}(j \mid i) = p_{X_{t + 1} \mid X_{t}}(j \mid i)\)</span>
+for any <span class="arithmatex">\(t\)</span>. Basically, <span class="arithmatex">\(\mathbf{P}_{ij}\)</span> represents the probability of
+moving from state <span class="arithmatex">\(i\)</span> to state <span class="arithmatex">\(j\)</span>.</p>
+<p>Question: What is the probability of moving from state <span class="arithmatex">\(i\)</span> to <span class="arithmatex">\(j\)</span> over
+<strong>two</strong> steps?</p>
+<p>Answer: We want to find <span class="arithmatex">\(p_{X_2 \mid X_0}(j \mid i)\)</span>. First, suppose we
+have <span class="arithmatex">\(N\)</span> states.</p>
+<p>First, by the Markov Property, we have: $<span class="arithmatex">\(\begin{equation}
+    p_{X_2 \mid X_0}(j \mid i) = p_{X_2}(j)
+\end{equation}\)</span>$</p>
+<p>By the sum and multiplication rules of probability, $<span class="arithmatex">\(\begin{equation}
+    p_{X_2}(j) = \sum_{k = 1} p_{X_2, X_1}(j, k)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    = \sum_{k = 1} p_{X_2 \mid X_1}(j \mid k) p_{X_1}(k)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    = \sum_{k = 1} p_{X_2 \mid X_1, X_0}(j \mid k, i) p_{X_1 \mid X_0}(k, i)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    = \sum_{k = 1} p_{X_2 \mid X_1}(j \mid k) p_{X_1 \mid X_0}(k, i)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    = \sum_{k = 1}^N \mathbf{P}_{kj} \mathbf{P}_{ik} = \sum_{k = 1}^N \mathbf{P}_{ik} \mathbf{P}_{kj} = (\mathbf{P}^2)_{ij}
+\end{equation}\)</span>$</p>
+<p>This can be generalized -
+<span class="arithmatex">\(P_{X_t \mid X_0}(j, i) = (\mathbf{P}^t)_{i, j}\)</span>. Basically, the sum
+encapsulated in <span class="arithmatex">\(\mathbf{P}^t\)</span> represents the sum of the probabilities
+of all possible walks starting at <span class="arithmatex">\(i\)</span> at <span class="arithmatex">\(t = 0\)</span> and ending at <span class="arithmatex">\(j\)</span> at
+<span class="arithmatex">\(t = t\)</span>.</p>
+<div class="arithmatex">\[\begin{equation}
+    \boxed{
+    p(X_{n + 1} = j \mid X_n = 1) = (\mathbf{P}^t){ij}
+    }
+\end{equation}\]</div>
+<p>Each <span class="arithmatex">\(X_t\)</span> is a random variable so it has a probability distribution
+which we can write as a random vector. We can write:</p>
+<div class="arithmatex">\[\begin{equation}
+    X_0 \sim \pi = \begin{bmatrix}
+    p_{X_0}(1) \\
+    p_{X_0}(2) \\
+    \vdots \\
+    p_{X_0}(N)
+    \end{bmatrix}
+\end{equation}\]</div>
+<p>We have: $<span class="arithmatex">\(\begin{align}
+    p_{X_1}(j) &amp;= \sum_{i = 1}^N p_{X_1 \mid X_0}(j, i) p_{X_0}(i) \\
+    &amp;= \sum_{i = 1}^N \mathbf{P}_{ij} \pi_i \\
+    &amp;= (\pi^T \mathbf{P})_j
+\end{align}\)</span>$</p>
+<p>This can be generalized. We have <span class="arithmatex">\(X_t \sim \pi^T \mathbf{P}^t\)</span>.</p>
+<p>A <strong>stationary distribution</strong> is a row vector <span class="arithmatex">\(\pi\)</span> such that:
+$<span class="arithmatex">\(\begin{equation}
+    \pi = \pi \mathbf{P}
+\end{equation}\)</span>$</p>
+<p>This tells us about the stability of the random process and the limiting
+behavior of the Markov chain. To find the stationary distribution, we
+notice that <span class="arithmatex">\(\mathbf{P}^T \pi^T = \pi^T\)</span> so the eigenvectors of
+<span class="arithmatex">\(\mathbf{P}^T\)</span> with eigenvalues <span class="arithmatex">\(1\)</span> are stationary distributions (Markov
+chain can have multiple in the case of multiple communicating classes).</p>
+<p>The stationary distribution essentially tells us the distribution of
+time spent in each state as the the number of time steps <span class="arithmatex">\(T\)</span> grows
+large.</p>
+<h3 id="metropolis-hastings">Metropolis-Hastings<a class="headerlink" href="#metropolis-hastings" title="Permanent link">&para;</a></h3>
+<h3 id="gibbs-sampling">Gibbs Sampling<a class="headerlink" href="#gibbs-sampling" title="Permanent link">&para;</a></h3>
+<h3 id="slice-sampling">Slice Sampling<a class="headerlink" href="#slice-sampling" title="Permanent link">&para;</a></h3>
+<h2 id="hamiltonian-monte-carlo">Hamiltonian Monte Carlo<a class="headerlink" href="#hamiltonian-monte-carlo" title="Permanent link">&para;</a></h2>
+<h3 id="curse-of-dimensionality">Curse of Dimensionality<a class="headerlink" href="#curse-of-dimensionality" title="Permanent link">&para;</a></h3>
+<p>The <strong>curse of dimensionality</strong> deals with practical issues relating to
+dealing with data in very high dimensional spaces.</p>
+<p>As an example, consider a rectangular partitioning of a line around some
+point. In <span class="arithmatex">\(1\)</span>-dimensional space, we begin with a center line and two
+lines of equivalent length on either side of the line. The center
+partition takes up about <span class="arithmatex">\(\frac{1}{3}\)</span>rd of the volume. In
+<span class="arithmatex">\(2\)</span>-dimensional space, the center partition takes up about
+<span class="arithmatex">\(\frac{1}{9}\)</span>th of the volume. In <span class="arithmatex">\(3\)</span>-dimensions, the center partition
+takes up about <span class="arithmatex">\(\frac{1}{27}\)</span>th of the volume. Basically, <strong>in
+high-dimensional spaces, there is more volume outside any given
+neighborhood than inside of it</strong>. In fact, volume is largest in the
+<em>tails</em> of some target distribution away from a mode.</p>
+<p>This has implications for how approximate high-dimensional integrals.
+Where we want to compute the expectation of some p.d.f. <span class="arithmatex">\(\pi(q)\)</span>, we can
+write:</p>
+<div class="arithmatex">\[\begin{equation}
+    E_{\pi}[f] = \int_Q dq \ \pi(q) f(q)
+\end{equation}\]</div>
+<p>where <span class="arithmatex">\(Q\)</span> is some very high-dimensional parameter space.</p>
+<p>Intuitively, when approximating this integral, we may want to consider
+regions where the target density and target function are largest (i.e.
+the distribution of the integrand). If we assume the target function is
+essentially uniform, then the variance in the integrand must essentially
+come from the probability distribution itself. So we might believe we
+want to consider the neighborhood around the mode where the density is
+maximized. This is consistent with MLEs, Laplace approximation.</p>
+<p>However, this intuition fails in high-dimensions. The integrand is
+accumulated over a volume of parameter space. While the density is
+largest around the mode, there is not much space there to integrate
+over. In high-dimensional space, the integral is essentially pulled
+between the density which is concentrated centrally and the volume which
+is much larger on the tails.</p>
+<p>Basically, most of the integral comes from a neighborhood called the
+<strong>typical set</strong> which is between the mode (high density, low volume) and
+the tails (low density, high volume).</p>
+<p>A Markov chain is a sequence of correlated states each of which is
+generated from the previous by applying the transition matrix (or a
+random map called the <em>Markov transition</em>). If the Markov transition
+preserves the target distribution, then if we generate an ensemble of
+samples from the target distribution and applied the transition, we
+would get a new ensemble that was still distributed according to the
+target distribution.</p>
+<p>No matter where we begin, the Markov transition will concentrate towards
+the typical set. However, this behavior is asymptotic.</p>
+<p>Ideally, the MC explores <span class="arithmatex">\(\pi(q)\)</span> in three phases. First, it converges
+to the typical set from its initial position <span class="arithmatex">\(q_0\)</span> in parameter space
+(all the estimators here suffer from strong biases). Second, once the MC
+finds the typical set, it begins to wander around the typical set
+(decreasing bias from initial samples rapidly). Finally, the MC refines
+exploration and precision of MCMC estimators increases (slowly). At that
+point, the MCMC estimators satisfy the CLT:</p>
+<div class="arithmatex">\[\begin{equation}
+    \hat{f}_N^{\text{MCMC}} \sim \mathcal{N}(E_{\pi}[f], \text{MCMC-SE})
+\end{equation}$$ $$\begin{equation}
+    \text{MCMC-SE} = \sqrt{\frac{\mathop{\mathrm{Var}}_{\pi}[f]}{\text{ESS}}}
+\end{equation}\]</div>
+<p>where the <strong>effective sample size</strong> is:</p>
+<div class="arithmatex">\[\begin{equation}
+    \text{ESS} = \frac{N}{1 = 2 \sum_{i = 1}^{\infty} \rho_l}
+\end{equation}\]</div>
+<p>where <span class="arithmatex">\(\rho_l\)</span> is the lag-<span class="arithmatex">\(l\)</span> autocorrelation of <span class="arithmatex">\(f\)</span> over the history of
+the Markov Chain. The <strong>lag</strong>-<span class="arithmatex">\(\mathbf{l}\)</span> auto-correlation is just
+<span class="arithmatex">\(\text{Corr}(f_t, f_{t - l})\)</span>.</p>
+<p>The ESS is the effective number of exact samples contained in the the
+Markov chain. To improve the precision, we can throw away initial
+converging samples.</p>
+<p>When the target distribution exhibits <strong>pathological behavior</strong>, the MC
+will have a hard time exploring. If the typical set pinches into a
+region of high curvature, MC cannot maneuver into those regions. Think
+of it as deep pin-holes in the parameter space which are filled with
+probability density.</p>
+<p>To compensate, the MC will get stuck near the boundary of the
+pathological region which creates estimators that oscillate around the
+true expectation. The oscillations average to the true value but finite
+termination of the Markov chain result in biased estimators.</p>
+<p><strong>Geometric ergodicity</strong> guarantees that the MCMC estimators satisfy the
+CLT but is difficult to verify theoretically. Empirically, we can use
+the <strong>split</strong> <span class="arithmatex">\(\hat{R}\)</span> statistic which quantifies the variation among
+an ensemble of Maarkov chains initialized at different points in
+parameter space. Pathologies that frustrate the geometric ergodicity
+result in inconsistencies among the ensemble and split <span class="arithmatex">\(\hat{R}\)</span> values
+which are much larger than <span class="arithmatex">\(1\)</span>.</p>
+<h2 id="variational-inference">Variational Inference<a class="headerlink" href="#variational-inference" title="Permanent link">&para;</a></h2>
+<p>MCMC is hard, slow, and notoriously complex. Bayesian inference can be
+reframed as optimization.</p>
+<p>We want to draw samples from the posterior distribution but this is
+difficult due to the marginal likelihood term. Instead, we can try to
+find <span class="arithmatex">\(q^*(z) \in Q\)</span> where <span class="arithmatex">\(Q\)</span> is a family of densities and <span class="arithmatex">\(q^*\)</span> is the
+density which best approximates the posterior. Let <span class="arithmatex">\(\mathbf{z}\)</span> be some
+parameters we are trying to infer (like latent variables) and
+<span class="arithmatex">\(\mathbf{x}\)</span> be the data.</p>
+<p>Specifically, we want:</p>
+<div class="arithmatex">\[\begin{equation}
+    q^*(\mathbf{z}) = \mathop{\mathrm{arg\,min}}_{q(\mathbf{z}) \in Q} \text{KL}(q(\mathbf{z})
+ \ || \ p(\mathbf{z} \mid \mathbf{x}))
+\end{equation}\]</div>
+<p>where <span class="arithmatex">\(\text{KL}(\cdot || \cdot)\)</span> is the <strong>Kullback-Leibler
+divergence</strong>.</p>
+<div class="arithmatex">\[\begin{equation}
+    \text{KL}(q(\mathbf{z}) || p(\mathbf{z} \mid \mathbf{x})) = \int q(\mathbf{z}) \log \frac{q(\mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})} d\mathbf{z}
+\end{equation}\]</div>
+<p>This is equal to: $<span class="arithmatex">\(\begin{align}
+    \text{KL}(q(\mathbf{z}) \ || \ p(\mathbf{z} \mid \mathbf{x})) &amp;= E_{q(\mathbf{z})} \left [\log \frac{q(\mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
+    \right ] \\
+    &amp;= E_{q(\mathbf{z})} [\log q(\mathbf{z})] - E_{q(\mathbf{z})}[\log p(\mathbf{z} \mid \mathbf{x})] \\
+    &amp;= E_{q(\mathbf{z})} [\log q(\mathbf{z})] - E_{q(\mathbf{z})}[\log p(\mathbf{z}, \mathbf{x})] + E_{q(\mathbf{z})} [\log p(\mathbf{x})]
+\end{align}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    E_{q(\mathbf{z})} [\log p(\mathbf{x})] = \int q(\mathbf{z}) \log p(\mathbf{x}) \ d\mathbf{z} = \log p(\mathbf{x})
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    p(\mathbf{x}) = \int p(\mathbf{x} \mid \mathbf{z}) \ p(\mathbf{z}) \ d\mathbf{z}
+\end{equation}\)</span>$</p>
+<p>This is a problem - the whole point of variational inference is to avoid
+computing that integral but in a method like SGD, in each iteration, we
+would need to recompute the marginal likelihood each time. So we cannot
+directly minimize the KL-divergence. But, if we just subtract
+<span class="arithmatex">\(\log p(\mathbf{x})\)</span> from the KL-divergence, we can instead derive a
+<strong>evidence lower bound</strong> quantity.</p>
+<h3 id="elbo">ELBO<a class="headerlink" href="#elbo" title="Permanent link">&para;</a></h3>
+<p>We want to maximize the following quantity:</p>
+<div class="arithmatex">\[\begin{equation}
+    \text{ELBO}(q) =  - \left (\text{KL}(q(\mathbf{z}) \ || \ p(\mathbf{z} \mid \mathbf{x})) - \log p(\mathbf{x}) \right )
+\end{equation}$$ $$\begin{equation}
+    = - \left (E_{q(\mathbf{z})} [\log q(\mathbf{z})] - E_{q(\mathbf{z})}[\log p(\mathbf{z}, \mathbf{x})] + \log p(\mathbf{x}) - \log p(\mathbf{x}) \right )
+\end{equation}$$ $$\begin{equation}
+    = E_{q(\mathbf{z})}[\log p(\mathbf{z}, \mathbf{x})] - E_{q(\mathbf{z})} [\log q(\mathbf{z})]
+\end{equation}\]</div>
+<p>We can expand these terms further.</p>
+<div class="arithmatex">\[\begin{equation}
+     \text{ELBO}(q) = E_{q(\mathbf{z})}[\log p(\mathbf{x} \mid \mathbf{z})] + E_{q(\mathbf{x})}[\log p(\mathbf{z})] - E_{q(\mathbf{z})} [\log q(\mathbf{z})]
+\end{equation}$$ $$\begin{equation}
+    = E_{q(\mathbf{z})}[\log p(\mathbf{x} \mid \mathbf{z})] - \text{KL}(q(\mathbf{z}) \ || \ p(\mathbf{z}))
+\end{equation}\]</div>
+<p>Maximizing the ELBO finds a distribution <span class="arithmatex">\(q(\mathbf{z})\)</span> with a high
+expected log-likelihood but one that is penalized the further it moves
+from the prior <span class="arithmatex">\(p(\mathbf{z})\)</span>. The penalty is the KL-divergence. This
+reflects a common balancing act in Bayesian methods between the
+likelihood and the prior - specifically, the <em>regularizing</em> effect the
+prior has on maximizing the likelihood.</p>
+<p>This is a lower-bound on the evidence. $<span class="arithmatex">\(\begin{equation}
+    \log p(\mathbf{x}) = \text{ELBO}(q) + \text{KL}(q(\mathbf{z}) \ || \ p(\mathbf{z} \mid \mathbf{x}))
+\end{equation}\)</span>$</p>
+<p>The KL-Divergence is non-negative so ELBO is a lower-bound on the
+marginal likelihood.</p>
+<h3 id="expectation-propagation">Expectation Propagation<a class="headerlink" href="#expectation-propagation" title="Permanent link">&para;</a></h3>
+<h1 id="kernel-methods">Kernel Methods<a class="headerlink" href="#kernel-methods" title="Permanent link">&para;</a></h1>
+<h2 id="memory-methods">Memory Methods<a class="headerlink" href="#memory-methods" title="Permanent link">&para;</a></h2>
+<p>Linear parametric models for regression in the form
+<span class="arithmatex">\(y(\mathbf{x}, \mathbf{w}): \mathbf{x} \to y\)</span> use a training dataset to
+either (a) obtain a point estimate of the parameter vector
+<span class="arithmatex">\(\mathbf{w}_{\text{MAP}}\)</span> or (b) a posterior distribution over the
+parameter vector <span class="arithmatex">\(\mathbf{w}\)</span>. That training data is then discarded and
+prediction for new inputs <span class="arithmatex">\(\mathbf{x}_*\)</span> are made solely based on the
+learned parameter vector <span class="arithmatex">\(\mathbf{w}\)</span>. This is also the case in
+parametric models like neural networks.</p>
+<p><strong>Memory-based methods</strong> store the training set in order to make
+predictions for future data points. Examples of this include <span class="arithmatex">\(k\)</span>-nearest
+neighbors or the Parzen density model.</p>
+<p>Linear parametric models have an equivalent <em>dual representation</em> based
+on linear combinations of a <strong>kernel function</strong> evaluated at training
+data points. For a fixed nonlinear feature space mapping <span class="arithmatex">\(\bm{\phi(x)}\)</span>,
+we have: $<span class="arithmatex">\(\begin{equation}
+    k(\mathbf{x}, \mathbf{x}') = \phi(\mathbf{x})^T \phi(\mathbf{x})
+\end{equation}\)</span>$</p>
+<p><strong>Stationary</strong> kernels are a function of the difference between the
+arguments, i.e.
+<span class="arithmatex">\(k(\mathbf{x}, \mathbf{x'}) = k(\mathbf{x} - \mathbf{x'})\)</span>.
+<strong>Homogeneous</strong> kernels depend only on the magnitude of the distance
+(often Euclidean) between the arguments so
+<span class="arithmatex">\(k(\mathbf{x}, \mathbf{x}') = k(||\mathbf{x} - \mathbf{x}'||\)</span>.</p>
+<h2 id="dual-representation">Dual Representation<a class="headerlink" href="#dual-representation" title="Permanent link">&para;</a></h2>
+<p>Linear models for regression / classification can be reformulated in
+terms of a <strong>dual representation</strong>.Consider a linear regression model
+whose parameters are given by finding the MAP estimate:
+$<span class="arithmatex">\(\begin{equation}
+    J(\mathbf{w}) = \frac{1}{2} \sum_{n = 1}^N \left \{ \mathbf{w}^T \bm{\phi(x_n)} - t_n   \right \}^2 + \frac{\lambda}{2} \mathbf{w}^T \mathbf{w}
+\end{equation}\)</span>$</p>
+<p>Setting the gradient with respect to <span class="arithmatex">\(\mathbf{w}\)</span> equal to zero, we see:</p>
+<div class="arithmatex">\[\begin{equation}
+    \mathbf{w} = - \frac{1}{\lambda} \sum_{n = 1}^N \left \{ \mathbf{w}^T \bm{\phi(x_n)} - t_n   \right \} \phi(\mathbf{x}_n) = \sum_{n = 1}^N a_n \phi(\mathbf{x}_n) = \mathbf{\Phi}^T \mathbf{a}
+\end{equation}\]</div>
+<p>where <span class="arithmatex">\(\mathbf{\Phi}\)</span> is a design matrix whose <span class="arithmatex">\(n\)</span>th row is
+<span class="arithmatex">\(\phi(\mathbf{x}_n)^T\)</span>. Then,
+<span class="arithmatex">\(\mathbf{a} = [a_1, \dots, a_n]^T, a_i = - \frac{1}{\lambda} \left \{\mathbf{w}^T \bm{\phi(x_n)} - t_n \right \}\)</span>.</p>
+<p>Then, substituting in <span class="arithmatex">\(\mathbf{w} = \bm{\Phi}^T \mathbf{a}\)</span> into
+<span class="arithmatex">\(J(\mathbf{w})\)</span>, we get:</p>
+<div class="arithmatex">\[\begin{equation}
+    J(\mathbf{a}) = \frac{1}{2} \mathbf{a}^T \bm{\Phi} \bm{\Phi^T \Phi} \bm{\Phi}^T \mathbf{a} + - \mathbf{a}^T \bm{\Phi \Phi^T} \mathbf{t} + \frac{1}{2} \mathbf{t^T t} + \frac{\lambda}{2} \mathbf{a^T} \bm{\Phi \Phi^T} \mathbf{a}
+\end{equation}\]</div>
+<p>Define the <em>Gram</em> matrix
+<span class="arithmatex">\(\mathbf{K} = \mathbf{\Phi \Phi^T}, \mathbf{K}_{ij} = k(\mathbf{x_i}, \mathbf{x_j})\)</span>.
+If <span class="arithmatex">\(\Phi\)</span> has zero mean, then the Gram matrix is proportional to the
+covariance matrix.</p>
+<p>So we have: $<span class="arithmatex">\(\begin{equation}
+    J(\mathbf{a}) = \frac{1}{2} \mathbf{a}^T \mathbf{KK} \mathbf{a} - \mathbf{a^T K t} + \frac{1}{2} \mathbf{t^T t} + \frac{\lambda}{2} \mathbf{a^T K a}
+\end{equation}\)</span>$</p>
+<p>Setting the gradient of <span class="arithmatex">\(J(\mathbf{a})\)</span> w.r.t <span class="arithmatex">\(a\)</span> equal to zero, we get
+the solution:</p>
+<div class="arithmatex">\[\begin{equation}
+    0 = \frac{\partial J(\mathbf{a})}{\partial \mathbf{a}} = \frac{1}{2} \frac{\partial}{\partial \mathbf{a}} \mathbf{a}^T \mathbf{KK} \mathbf{a} - \frac{\partial}{\partial \mathbf{a}} \mathbf{a^T K t} + \frac{\lambda}{2} \frac{\partial}{\partial \mathbf{a}} \mathbf{a^T K a}
+\end{equation}$$ $$\begin{equation}
+    0 = \frac{1}{2} (\mathbf{K} \mathbf{K} + \mathbf{K}^T \mathbf{K}^T) \mathbf{a} - \mathbf{Kt} + \frac{\lambda}{2} (\mathbf{K} + \mathbf{K}^T) \mathbf{a}
+\end{equation}\]</div>
+<p><span class="arithmatex">\(\mathbf{K}\)</span> is symmetric so: $<span class="arithmatex">\(\begin{equation}
+    0 = \mathbf{KK} a - \mathbf{K t} + \lambda \mathbf{K} a
+\end{equation}\)</span>$</p>
+<p>So we have: $<span class="arithmatex">\(\begin{equation}
+    0 = \mathbf{K}a - \mathbf{t} + \lambda \mathbf{I} a
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    \mathbf{a} = (\mathbf{K} + \mathbf{\lambda I})^{-1} \mathbf{t}
+\end{equation}\)</span>$</p>
+<p>Recall that linear models are of the form
+<span class="arithmatex">\(y(\mathbf{x}) = \mathbf{w}^T \phi(\mathbf{x})\)</span>. Define
+<span class="arithmatex">\(\mathbf{k}(\mathbf{x})\)</span> as the vector where
+<span class="arithmatex">\(k_n(\mathbf{x}) = k(\mathbf{x}_n, \mathbf{x})\)</span>. Substituting in
+<span class="arithmatex">\(\mathbf{w} = \mathbf{a}^T \Phi\)</span>, we have: $<span class="arithmatex">\(\begin{equation}
+    y(\mathbf{x}) = \mathbf{a}^T \bm{\Phi} \phi(x)
+\end{equation}\)</span>$</p>
+<p>Here,
+<span class="arithmatex">\([\Phi \phi(x)]_i = \phi(\mathbf{x}_i)^T \phi(\mathbf{x}) = k(\mathbf{x}_i, \mathbf{x}) \implies \bm{\Phi} \phi(x) = \mathbf{k(x)}\)</span>.
+So we have: $<span class="arithmatex">\(\begin{equation}
+y(\mathbf{x}) = \mathbf{k(x)}^T \mathbf{a} = \mathbf{k(x)}^T (\mathbf{K} + \lambda \mathbf{I})^{-1} \mathbf{t}
+\end{equation}\)</span>$</p>
+<p>Here, the prediction at <span class="arithmatex">\(\mathbf{x}\)</span> is given as a linear combination of
+target values from the training set. Intuitively, covariance can be
+measure by inner products because inner products are measures of
+similarity. When two random vectors have a large inner product, that
+means they point in the same direction. Similarly, two independent RVs
+are orthogonal.</p>
+<p>If we send <span class="arithmatex">\(\lambda \to 0\)</span>, then we get
+<span class="arithmatex">\(y(\mathbf{x}) = \mathbf{k(x)}^T \mathbf{K}^{-1} \mathbf{t}\)</span>. The vector
+<span class="arithmatex">\(\mathbf{k(x)}\)</span> is a vector of similarity scores of different training
+points <span class="arithmatex">\(\mathbf{x}\)</span>. So the prediction <span class="arithmatex">\(\mathbf{t}*\)</span> is a weighted sum
+of \"similarity with training <span class="arithmatex">\(\mathbf{x}\)</span>'s\"
+<span class="arithmatex">\(\times \ \mathbf{K}^{-1} \ \times\)</span> \"training target values
+<span class="arithmatex">\(\mathbf{t}\)</span>\".</p>
+<p><span class="arithmatex">\(\mathbf{K}\)</span> is a covariance matrix in the high-dimensional feature
+space. <span class="arithmatex">\(\mathbf{K}^{-1}\)</span> is thus a precision matrix. The elements of the
+precision matrix measure conditional independence. Specifically,
+<span class="arithmatex">\(\mathbf{K}^{-1}_{ij} = 0 \iff k(\mathbf{x}_i) \perp \!\!\! \perp k(\mathbf{x}_j) \mid \mathbf{x}_{l \neq i, j}\)</span>.
+So basically, the output <span class="arithmatex">\(y_*\)</span> is a weighted sum of targets seen during
+training data. The weights can be interpreted as \"conditionally
+weighted high-dimensional similarity scores\".</p>
+<h2 id="rkhs">RKHS<a class="headerlink" href="#rkhs" title="Permanent link">&para;</a></h2>
+<p><strong>Reproducing Kernel Hilbert Spaces</strong></p>
+<h1 id="gaussian-processes">Gaussian Processes<a class="headerlink" href="#gaussian-processes" title="Permanent link">&para;</a></h1>
+<h2 id="definition">Definition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h2>
+<p>A <strong>Gaussian Process</strong> (GP) is a collection of random variables, any
+finite number of which have a joint Gaussian distribution.</p>
+<p>We write <span class="arithmatex">\(f(x) \sim \mathcal{GP}(m ,k)\)</span> to mean: $<span class="arithmatex">\(\begin{equation}
+    [f(x_1), \dots, f(x_N)] \sim \mathcal{N}(\mu, \Sigma)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    \mu_i = m(x_i)
+\end{equation}\)</span>$ $<span class="arithmatex">\(\begin{equation}
+    \Sigma_{ij} = k(x_i, x_j)
+\end{equation}\)</span>$</p>
+<p>for any collection of input values <span class="arithmatex">\(x_1, \dots, x_N\)</span>. So <span class="arithmatex">\(f\)</span> is a GP
+with mean function <span class="arithmatex">\(m(x)\)</span> and <em>covariance kernel</em> <span class="arithmatex">\(k(x_i, x_j)\)</span>.</p>
+<p>:::: centeredboxblue
+::: example
+<strong>Example: 4</strong>. <strong>Function Space</strong></p>
+<p>Consider the linear model <span class="arithmatex">\(f(x) = w_0 + w_1 x\)</span>,
+<span class="arithmatex">\(w_0, w_1 \sim \mathcal{N}(0, 1)\)</span>. This is a distribution in
+parameter-space or weight-space.</p>
+<p>But is the weight-space view that useful? Consider
+<span class="arithmatex">\(f(x, \mathbf{w}) = w_1 x_1 \tanh( w_2 \log x_2 + w_3 e^{\cosh{x_3}}) + w_4 x_4^{\log(x_5)}\)</span>
+where all of the weights are drawn from a standard normal distribution.
+How do we interpret the parameters? How do we know what priors to place
+on the parameters? None of these are immediately obvious.</p>
+<p>Instead, we may have good intuitions about the properties of the
+underlying function. We know if the function is smooth, perioidic,
+monotonically decreasing. We can perform inference directly in <em>function
+space</em>. The distribution over weights creates an <em>induced distribution
+over functions</em>.
+:::
+::::</p>
+<p>A GP does not give us the functional form of <span class="arithmatex">\(f\)</span> but rather gives us a
+point representation of <span class="arithmatex">\(f\)</span>.</p>
+<p>The kernel function here controls the covariance between function
+values. For example,
+<span class="arithmatex">\(k(\mathbf{x}_i, \mathbf{x}_j) = \text{Cov}(f(\mathbf{x}_i), f(\mathbf{x}_j)\)</span>.
+If we fix one function value, the kernel controls how \"far\" the other
+point's function value can wander in height from the fixed function
+value.</p>
+<h2 id="inference">Inference<a class="headerlink" href="#inference" title="Permanent link">&para;</a></h2>
+<p>We begin by specifying a <strong>kernel function</strong>
+<span class="arithmatex">\(k(\cdot, \cdot): \R^{n} \times \R^{n} \to \R\)</span>
+and a <strong>mean function</strong> <span class="arithmatex">\(m: \R^{n} \to \R\)</span>.
+Additionally, our kernel will have parameters. This defines our Gaussian
+Process from which we can sample functions
+<span class="arithmatex">\(f \sim \mathcal{GP}(m, k_{\theta})\)</span>. For simplicity, consider <span class="arithmatex">\(m = 0\)</span>.</p>
+<p>For a set of training inputs <span class="arithmatex">\(\mathbf{x}_1, \dots, \mathbf{x}_N\)</span>
+collected into <span class="arithmatex">\(\mathbf{X}\)</span>, and observed target values,
+<span class="arithmatex">\(\mathbf{y} = (y(x_1), \dots, y(x_N))^T\)</span>, we can specify our <strong>Gaussian
+Process prior</strong>. Specifically, we define a mean vector and a covariance
+matrix <span class="arithmatex">\(\mathbf{K}\)</span> where
+<span class="arithmatex">\(\mathbf{K}_{ij} = k(\mathbf{x}_i, \mathbf{x}_j)\)</span>.</p>
+<div class="arithmatex">\[\begin{equation}
+    f(\mathbf{X}) \sim \mathcal{N} \left ( \mathbf{0}, \begin{bmatrix}
+        k(\mathbf{x}_1, \mathbf{x}_1) &amp; \dots &amp; k(\mathbf{x}_1, \mathbf{x}_N) \\
+        \vdots &amp; \ddots &amp; \vdots \\
+        k(\mathbf{x}_N, \mathbf{x}_1) &amp; \dots &amp; k(\mathbf{x}_N, \mathbf{x}_N)
+    \end{bmatrix}    \right )
+\end{equation}\]</div>
+<p>We have a <strong>joint distribution</strong> over both the training and test points.
+Let's assume we have some noise in our training set. Then, where
+<span class="arithmatex">\(\mathbf{y}\)</span> is the set of targets from the training set and
+<span class="arithmatex">\(\mathbf{y}_*\)</span> is the set of targets from the test set, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    \begin{bmatrix}
+        \mathbf{y} \\
+        \mathbf{y}_*
+    \end{bmatrix} \sim \mathcal{N} \left (
+    \mathbf{0}, \begin{bmatrix}
+        \mathbf{K}_{\theta}(X, X) + \sigma^2 \mathbf{I} &amp; \mathbf{K}_{\theta}(X, X_*) \\
+        \mathbf{K}_{\theta}(X_*, X) &amp; \mathbf{K}_{\theta}(X_*, X_*)
+    \end{bmatrix}
+    \right )
+\end{equation}\]</div>
+<p>Then, the <strong>Gaussian Process Posterior</strong> is a Gaussian Process
+conditioned on the training data. This is also known as the
+<strong>conditional predictive distribution</strong>.</p>
+<div class="arithmatex">\[\begin{equation}
+    \mathbf{y}_* \mid \mathbf{X}_*, \mathbf{X}, \mathbf{y} \sim \mathcal{N}(\mathbf{f}_*, \text{cov}(\mathbf{y}_*))
+\end{equation}$$ $$\begin{equation}
+    \mathbf{f}_* = \mathbf{K}_{\theta}(X_*, X) [\mathbf{K}_{\theta}(X, X) + \sigma^2 \mathbf{I}]^{-1} \mathbf{y}
+\end{equation}$$ $$\begin{equation}
+    \text{cov}(\mathbf{y}_*) = \mathbf{K}_{\theta}(X_*, X_*) - \mathbf{K}_{\theta}(X_*, X) [\mathbf{K}_{\theta}(X, X) + \sigma^2 I]^{-1} \mathbf{K}_{\theta}(X, X_*)
+\end{equation}\]</div>
+<p>Intuitively, we begin with a bunch of curves that probably don't fit the
+data very well. These curves are samples from the GP prior. These
+samples are actually samples from a very high-dimensional multi-variate
+Gaussian. Then, conditioning on the inputs and targets observed from the
+training set, we get a GP posterior. If the likelihood is not very
+noisy, we can think of this as keeping the curves which pass through the
+observed target values or some interval around the observed target
+values. This is also a very nice way to visualize posterior contraction.</p>
+<h2 id="learning">Learning<a class="headerlink" href="#learning" title="Permanent link">&para;</a></h2>
+<p>We can integrate over the Gaussian Process <span class="arithmatex">\(f(x)\)</span> to obtain the marginal
+likelihood as a function of the kernel's hyperparameters <span class="arithmatex">\(\theta\)</span> alone.</p>
+<div class="arithmatex">\[\begin{equation}
+    p(\mathbf{y} \mid \bm{\theta}, X) = \int p(\mathbf{y} \mid \mathbf{f}, X) p(\mathbf{f} \mid \bm{\theta}, X) d\mathbf{f}
+\end{equation}\]</div>
+<p>However, we already know:</p>
+<div class="arithmatex">\[\begin{equation}
+    \mathbf{y} \mid \bm{\theta}, X \sim \mathcal{N}(\mathbf{0}, \mathbf{K}_{\theta} + \sigma^2 \mathbf{I})
+\end{equation}\]</div>
+<p>So w can take the log of this to get the log-marginal likelihood.</p>
+<div class="arithmatex">\[\begin{equation}
+    \log p(\mathbf{y} \mid \bm{\theta}, X) = - \frac{1}{2} \mathbf{y}^T (\mathbf{K}_{\bm{\theta}} + \sigma^2 \mathbf{I})^{-1} \mathbf{y} - \frac{1}{2} \log \det(\mathbf{K}_{\theta} + \sigma^2 \mathbf{I}) - \frac{N}{2} \log(2 \pi)
+\end{equation}\]</div>
+<p>We can maximize this quantity (or minimize the negative log-likelihood)
+to learn kernel hyperparameters.</p>
+<p>So training a GP comes down to:</p>
+<ol>
+<li>
+<p>Learning: Optimize the marginal likelihood with respect to kernel
+    hyperparameters <span class="arithmatex">\(\bm{\theta}\)</span>.</p>
+</li>
+<li>
+<p>Inference: Conditioning on kernel hyperparameters <span class="arithmatex">\(\bm{\theta}\)</span>,
+    form the predictive distribution for test inputs <span class="arithmatex">\(X_*\)</span>.</p>
+</li>
+</ol>
+<h2 id="kernels">Kernels<a class="headerlink" href="#kernels" title="Permanent link">&para;</a></h2>
+<p>One big advantage of GPs is their interpretability. Different kernels
+encode different inductive biases into the type of curves we can sample
+from GPs. These inductive biases are often immediately obvious from the
+functional form of the kernel.</p>
+<h3 id="radial-basis-kernel">Radial Basis Kernel<a class="headerlink" href="#radial-basis-kernel" title="Permanent link">&para;</a></h3>
+<p>The <strong>radial basis kernel</strong> also called the squared exponential function
+is by far and away the most popular kernel.</p>
+<p>We begin with the weight-space model: $<span class="arithmatex">\(\begin{align*}
+f(x) &amp;= \sum_{i = 1}^J w_i \phi_i(x) \\
+w_i &amp;\sim \mathcal{N}(0, \frac{\sigma^2}{J}) \\
+\phi_i(x) &amp;= \exp \left (
+- \frac{(x - c_i)^2}{2 l^2}
+\right )
+\end{align*}\)</span>$ This is a radial basis function model. The kernel for a
+linear weight-space model was found as <span class="arithmatex">\(\phi(x)^T \Sigma_w \phi(x')\)</span>. So
+the kernel here is: $<span class="arithmatex">\(\begin{equation}
+k(x, x') = \frac{\sigma^2}{J} \sum_{i = 1}^J \phi_i(x) \phi_i(x')
+\end{equation}\)</span>$ The entire radial basis weight space model is thus a
+distribution over functions with the above covariance kernel. If we let
+<span class="arithmatex">\(c_{i + 1} - c_i = \Delta c = \frac{1}{J}\)</span>, then this becomes the
+Riemann sum: $<span class="arithmatex">\(\begin{equation}
+k(x, x') = \lim_{J \to \infty} \frac{\sigma^2}{J} \sum_{i = 1}^J \phi_i(x) \phi_i(x') = \int_{c_0}^{c_{\infty}} \phi_c(x) \phi_c(x') \ dc
+\end{equation}\)</span>$ Setting <span class="arithmatex">\(c_0 = - \infty, c_{\infty} = \infty\)</span>, we
+spread the basis functions each distance <span class="arithmatex">\(\Delta c \to 0\)</span> apart:
+$<span class="arithmatex">\(\begin{equation}
+k(x, x') = \int_{- \infty}^{\infty} \exp \left (
+- \frac{(x - c)^2 + (x' - c)^2}{2 l^2}
+\right ) \ dc
+\end{equation}\)</span>$ Completing the square, we have: $<span class="arithmatex">\(\begin{equation}
+k_{\text{SE}}(x, x') = \text{cov}(f(x), f(x')) = \sigma_0^2 \exp \left ( -\frac{1}{2 l^2} ||x - x'||^2 \right )
+\end{equation}\)</span>$</p>
+<p>A Gaussian process with a SE kernel is equivalent to a RBF model with
+infinitely many basis functions densely scattered across <span class="arithmatex">\(\R\)</span>
+but inference / predictions can be made with a kernel representation
+using finite computational resources.</p>
+<p>The SE Kernel is also a stationary / isotropic kernel meaning they're
+(respectively) a function of <span class="arithmatex">\(x - x'\)</span> and <span class="arithmatex">\(||x - x'||\)</span>. The inductive
+bias here is that the correlation between points (remember, kernels
+compute covariance) is a function of the distance between input points.
+Points that are closer together have higher correlation while points
+that are further apart are less strongly correlation.</p>
+<p>A good example where this assumption may be incorrect is when we're
+trying to model heat as a function of geography - far apart urban areas
+may be more strongly correlated in their temperatures than an urban area
+and a nearby foresty area.</p>
+<p>The two hyperparameters of the squared exponential kernel are
+<strong>length-scale</strong> (how quickly correlation drops as a function of
+distance) and <strong>amplitude</strong> or vertical span.</p>
+<p>If the length-scale is high, then correlation drops slower as a function
+of distance so the functions are more smooth. If the length-scale is
+low, then correlation drops more quickly so the functions are more
+wiggly.</p>
+<h3 id="matern-kernel">Matérn Kernel<a class="headerlink" href="#matern-kernel" title="Permanent link">&para;</a></h3>
+<p>The Matérn kernel is probably the second most popular kernel after the
+SE kernel.</p>
+<p>Some argue that the smoothness assumption of the SE kernel is
+unrealistic for physical processes and recommends the Matérn kernel
+instead.</p>
+<p>We model a spectral density <span class="arithmatex">\(S(s)\)</span> as a <span class="arithmatex">\(t\)</span>-distribution and then
+integrating it. The heavy tails of a <span class="arithmatex">\(t\)</span>-distribution give more
+importance to higher frequencies. Sample functions are finitely
+differentiable.</p>
+<p>A special case of the Matérn kernel is the Ornstein-Uhlenbeck (OU)
+kernel and is: $<span class="arithmatex">\(\begin{equation}
+k(x, x') = \exp(- \frac{|x - x'|}{l}
+\end{equation}\)</span>$</p>
+<p>The spectral density tells you which frequencies the kernel allows in
+its function. Of course, functions drawn from a GP with a Matérn or SE
+kernel are not periodic but if we perform their Fourier transform, we
+can look at their periods that-a-way.</p>
+<p>The Matérn kernel penalizes sharp turns but in the end, allows them
+because it is finitely differentiable. The SE kernel requires all
+functions be completely smooth because it is infinitely differentiable.</p>
+<h3 id="perioidic-kernel">Perioidic Kernel<a class="headerlink" href="#perioidic-kernel" title="Permanent link">&para;</a></h3>
+<p>The perioidic kernel is:</p>
+<div class="arithmatex">\[\begin{equation}
+    k(x, x') = \exp (- \frac{2 \sin^2 ( \frac{x - x'}{2})}{l^2}
+\end{equation}\]</div>
+<p>This generates periodic functions but is strictly positive meaning there
+are no negatively covariances - but in periodic functions, you would
+expect peaks to be anticorrelated with troughs.</p>
+<h3 id="kernel-construction">Kernel Construction<a class="headerlink" href="#kernel-construction" title="Permanent link">&para;</a></h3>
+<p>A kernel is a valid covariance function provided any matrix <span class="arithmatex">\(K\)</span> with
+elements <span class="arithmatex">\(k(x_i, x_j)\)</span> is positive semi-definite, i.e. <span class="arithmatex">\(z^T K z \geq 0\)</span>
+for all <span class="arithmatex">\(z \in \R^n\)</span>.</p>
+<p>To construct new kernels, we can sum old kernels, multiply them,
+\"quadratic form\" them, etc.</p>
+<p>Suppose <span class="arithmatex">\(k_1(x, x'), k_2(x, x')\)</span> are valid. Then the following kernels
+are also valid.</p>
+<div class="arithmatex">\[\begin{align*}
+    k(x, x') &amp;= g(x) k_1(x, x') g(x') \\
+    k(x, x') &amp;= \exp(k_1(x, x')) \\
+    k(x, x') &amp;= k_1(x, x') + k_2(x, x') \\
+    k(x, x') &amp;= k_1(x, x') k_2(x, x') \\
+    k(x, x') &amp;= k_3(\phi(x), \phi(x'))
+\end{align*}\]</div>
+<p>where <span class="arithmatex">\(g\)</span> is any function, <span class="arithmatex">\(\phi: x \to \R^m\)</span> and <span class="arithmatex">\(k_3\)</span> is a
+valid kernel function in <span class="arithmatex">\(\R^m\)</span>.</p>
+<h2 id="credible-intervals">Credible Intervals<a class="headerlink" href="#credible-intervals" title="Permanent link">&para;</a></h2>
+<h2 id="spectral-mixture-kernels">Spectral Mixture Kernels<a class="headerlink" href="#spectral-mixture-kernels" title="Permanent link">&para;</a></h2>
+<h3 id="fourier-transforms">Fourier Transforms<a class="headerlink" href="#fourier-transforms" title="Permanent link">&para;</a></h3>
+<p>https://gpss.cc/gpss21/slides/Heinonen2021.pdf</p>
+<h3 id="interpolation-to-extrapolation">Interpolation to Extrapolation<a class="headerlink" href="#interpolation-to-extrapolation" title="Permanent link">&para;</a></h3>
+<h2 id="scalable-gaussian-processes">Scalable Gaussian Processes<a class="headerlink" href="#scalable-gaussian-processes" title="Permanent link">&para;</a></h2>
+<h3 id="inducing-points">Inducing Points<a class="headerlink" href="#inducing-points" title="Permanent link">&para;</a></h3>
+<h3 id="random-fourier-features">Random Fourier Features<a class="headerlink" href="#random-fourier-features" title="Permanent link">&para;</a></h3>
+<h1 id="bayesian-deep-learning">Bayesian Deep Learning<a class="headerlink" href="#bayesian-deep-learning" title="Permanent link">&para;</a></h1>
+<h2 id="equivariance">Equivariance<a class="headerlink" href="#equivariance" title="Permanent link">&para;</a></h2>
+<p>We care about model flexibility, that the model we choose is flexible
+enough to capture complex relationships between data points. For
+example, we wouldn't expect to be able to predict the weather with a
+linear model because the weather is a chaotic and complex system.</p>
+<p>From one perspective, complete flexibility is not desirable. While we
+know we can learn the noise-free latent source function with
+sufficiently flexible models, our model could also learn any number of
+incorrect functions on the training data. If we identify a smaller class
+of functions, we rule out wrong answers.</p>
+<p>A famous success story of this view (although it runs contrary to
+previously specified philosophy) is the CNN. By convolving a feature map
+with the input image, the CNN encodes translation symmetries in the
+image. Per Fabian Fuchs - \"We've given up total flexibility and can no
+longer learn functions which lack translation symmetry, but we don't
+lose any useful flexibility, because we know that our target function
+does have translation symmetry. In return, we have a much smaller
+universe of functions to explore, and we've reduced the number of
+parameters that we need to train.\"</p>
+<p>Can we \"encode\" other kinds of symmetry-preservation into our model?
+First, we need to make precise the definition of <strong><em>equivariance</em></strong>.</p>
+<p>We begin with the following thought process:</p>
+<ol>
+<li>
+<p>The structure of our data satisfies some symmetries. For example, an
+    image of a cat rotated <span class="arithmatex">\(80\)</span> degrees is still a cat.</p>
+</li>
+<li>
+<p>The model should preserve those symmetries. That is, outputs of the
+    model should retain symmetries of the inputs.</p>
+</li>
+<li>
+<p>For an symmetry operation <span class="arithmatex">\(\sigma\)</span>, applying <span class="arithmatex">\(\sigma\)</span> to the input
+    and passing it into the output should be the same as applying
+    <span class="arithmatex">\(\sigma\)</span> to the ouptut of the model.</p>
+</li>
+</ol>
+<p>Roughly, if <span class="arithmatex">\(f\)</span> is our model, then $<span class="arithmatex">\(\begin{equation}
+    f(\sigma(x)) = \sigma(f(x))
+\end{equation}\)</span>$</p>
+<p>If it holds, <span class="arithmatex">\(f\)</span> is equivariant w.r.t. <span class="arithmatex">\(\sigma\)</span>.</p>
+<p>Some examples: linear functions are equivariant with respect to scalar
+multiplication. If we take an input and scale it and pass it through a
+linear function, this is the same as passing it through a linear
+function, and then scaling it.</p>
+<p>Similarly, translating the input image for a CNN causes a corresponding
+shift in the output feature map.</p>
+<p>Equivariance is related to <strong><em>invariance</em></strong>. Intuitively, <span class="arithmatex">\(f\)</span> is
+invariant if the output doesn't change after applying <span class="arithmatex">\(\sigma\)</span> to the
+input, i.e.</p>
+<div class="arithmatex">\[\begin{equation}
+    f(\sigma(x)) = f(x)
+\end{equation}\]</div>
+<p>If <span class="arithmatex">\(f\)</span> is equivariant w.r.t. <span class="arithmatex">\(\sigma\)</span>, <span class="arithmatex">\(g(f)\)</span> can always be turned to
+invariant w.r.t <span class="arithmatex">\(\sigma\)</span>.</p>
+<p>For example, where multiple convolutional layers are followed by a
+global average pooling (GAP) layer, everything up until the GAP layer is
+translation equivariant and the output of the GAP layer is translation
+invariant. The global average pooling means initial shifts don't matter
+because the pooling is... global.</p>
+<p>For CNNs, we want the final output to be *mostly translation invariant.
+For example, take a painting of a face done by Picasso where maybe two
+eyes are on the same cheek. A translation invariant model would not be
+able to distinguish a face where two eyes are on the same cheek against
+a face where two eyes are on different sides of the face.</p>
+<p>In CNNs, when input images are convolved with a kernel to produce a
+feature map, technically, many translated copies of the original map are
+dot-producted with a single kernel (filter). For each translation, we
+store the computed function value.</p>
+<p>This gives us a formula to enforce <strong>transform</strong> equivariance where
+transform refers to a general group of symmetry transformations (instead
+of saying translate).</p>
+<ol>
+<li>
+<p>We have a function on images (convolution with our filter).</p>
+</li>
+<li>
+<p>We feed many transformed copies of our input image to this function.</p>
+</li>
+<li>
+<p>For each transformation, we store the computed function value.</p>
+</li>
+</ol>
+<p>If we see a transformed version of the old image, we don't need to do
+any new computation. We can just \"look up\" relevant outputs by
+applying the same transformation in the output space.</p>
+<h2 id="group-equivariant-cnns">Group-Equivariant CNNs<a class="headerlink" href="#group-equivariant-cnns" title="Permanent link">&para;</a></h2>
+<p>A symmetry w.r.t. a property is a transformation that leaves the
+property unchanged. For example, a circle has rotation symmetry - any
+rotation of a circle is still that circle. A square has reflection
+symmetries, etc.</p>
+<p>We have a set <span class="arithmatex">\(X\)</span> of possible inputs (space of all images). Elements of
+<span class="arithmatex">\(X\)</span> have a property of interest. This is a function <span class="arithmatex">\(y\)</span> defined on
+elements of <span class="arithmatex">\(X\)</span>. <span class="arithmatex">\(y\)</span> takes the image to its true class.</p>
+<p>Given a bijective function <span class="arithmatex">\(g: X \to X\)</span>, <span class="arithmatex">\(g\)</span> is a symmetry w.r.t. <span class="arithmatex">\(y\)</span> if
+for all <span class="arithmatex">\(x \in X\)</span>, we have:</p>
+<div class="arithmatex">\[\begin{equation}
+    y(g(x)) = y(x)
+\end{equation}\]</div>
+<p>Images have translation symmetry - translating an image generally does
+not change what that is an image of.</p>
+<p>The set of all symmetries w.r.t. <span class="arithmatex">\(y\)</span> forms a <em>group</em>. A group is a set
+<span class="arithmatex">\(G\)</span> together with an operation <span class="arithmatex">\(*\)</span> which acts on pairs of elements from
+<span class="arithmatex">\(G\)</span>. Specifically, for <span class="arithmatex">\(G\)</span> to be a group, the operation must follow four
+rules.</p>
+<ol>
+<li>
+<p>If <span class="arithmatex">\(a, b \in G\)</span>, then <span class="arithmatex">\(a * b \in G\)</span>.</p>
+</li>
+<li>
+<p>If <span class="arithmatex">\(a, b, c \in G\)</span>, then <span class="arithmatex">\(a * (b * c) = (a * b) * c\)</span>.</p>
+</li>
+<li>
+<p>There exists <span class="arithmatex">\(e \in G\)</span> such that <span class="arithmatex">\(a * e = e * a = a\)</span> for all
+    <span class="arithmatex">\(a \in G\)</span>.</p>
+</li>
+<li>
+<p>Every <span class="arithmatex">\(a \in G\)</span> has an inverse <span class="arithmatex">\(a^{-1} \in G\)</span> such that
+    <span class="arithmatex">\(a * a^{-1} = a^{-1} * a = e\)</span>.</p>
+</li>
+</ol>
+<p>The set of all invertible <span class="arithmatex">\(n \times n\)</span> matrices with matrix
+multiplication as the group operation is a group.</p>
+<p>An additional property of matrices (and all groups) is:</p>
+<div class="arithmatex">\[\begin{equation}
+    (a * b)^{-1} = b^{-1} * a^{-1}
+\end{equation}\]</div>
+<p>Any set of symmetries forms a group if function composition is the group
+operation. Consider rotation and translation.</p>
+<p>Translation forms a group under function composition. Translating once
+and then translating again is still a translation. Composing three
+translations together is associative. The translation of \"doing
+nothing\" acts as an identity element\" and we can always translate back
+as a inverse element.</p>
+<p>Three symmetry groups for image classification are considered defined in
+terms of functions on <span class="arithmatex">\(\mathbb{Z}^2\)</span> (called <em>pixel space</em>). We use the
+coordinate system where <span class="arithmatex">\((u, v)\)</span> is written:</p>
+<div class="arithmatex">\[\begin{equation}
+    \begin{bmatrix}
+        u \\ v \\ 1
+    \end{bmatrix}
+\end{equation}\]</div>
+<p>Now, we will define groups of functions on pixels.</p>
+<p>First, the translation group <span class="arithmatex">\(T\)</span> is the group of all translations of
+<span class="arithmatex">\(\mathbb{Z}^2\)</span>. A translation <span class="arithmatex">\(t \in T\)</span> is a bijective function
+<span class="arithmatex">\(t: \mathbb{Z}^2 \to \mathbb{Z}^2\)</span> and can be written:</p>
+<div class="arithmatex">\[\begin{equation}
+    t(x) = x + (u, v)
+\end{equation}\]</div>
+<p>Each <span class="arithmatex">\(t\)</span> is associated with a point <span class="arithmatex">\((u, v)\)</span> and the group operation of
+function composition becomes addition.</p>
+<p>Now, the group <span class="arithmatex">\(p4\)</span> also includes rotations about the origin by <span class="arithmatex">\(90\)</span>
+degrees as well as elements of <span class="arithmatex">\(T\)</span>. By the group property of closure,
+<span class="arithmatex">\(p4\)</span> also includes compositions of translations and rotations. Any
+element can be parametrized by three numbers: <span class="arithmatex">\(r \in (0, 3)\)</span> - the
+number of times we rotate by <span class="arithmatex">\(90\)</span> degrees, <span class="arithmatex">\(u, v \in \mathbb{Z}\)</span>, the
+translational component of the map.</p>
+<p>So we get the following map:</p>
+<div class="arithmatex">\[\begin{equation}
+    \begin{bmatrix}
+        \cos(r \pi / 2) &amp; - \sin(r \pi / 2) &amp; u \\
+        \sin(r \pi / 2) &amp; \cos(r \pi / 2) &amp; v \\
+        0 &amp; 0 &amp; 1
+    \end{bmatrix}
+\end{equation}\]</div>
+<p>This rotates and translates a <span class="arithmatex">\(2D\)</span> point in the coordinate system.</p>
+<p>Finally, we add a reflection operation to get <span class="arithmatex">\(p4m\)</span>. We get
+parametrization by four numbers <span class="arithmatex">\((r, m, u, v)\)</span> where <span class="arithmatex">\(m\)</span> is the number
+of times we reflect.</p>
+<p>So the explicit group is:</p>
+<div class="arithmatex">\[\begin{equation}
+    \begin{bmatrix}
+    (-1)^m \cos(r \pi / 2) &amp; (-1)^{m + 1}\sin(r \pi / 2) &amp; u \\
+    \sin(r \pi / 2) &amp; \cos(r \pi / 2) &amp; v \\
+    0 &amp; 0 &amp; 1
+    \end{bmatrix}
+\end{equation}\]</div>
+<p>Suppose we have some image <span class="arithmatex">\(f\)</span>. In the original paper Cohen and Welling,
+a translation <span class="arithmatex">\(t\)</span> acting on <span class="arithmatex">\(f\)</span> cannot really be written <span class="arithmatex">\(t(f)\)</span> as <span class="arithmatex">\(t\)</span>
+does not act on images but rather pixels. So we define a new translation
+function <span class="arithmatex">\(L_t\)</span> where</p>
+<div class="arithmatex">\[\begin{align}
+    L_t f &amp;= f \circ t^{-1} \\
+    L_f f(x) &amp;= f(t^{-1}(x))
+\end{align}\]</div>
+<p>To see where <span class="arithmatex">\(t^{-1}\)</span> comes from, consider translating an image to the
+right. If we \"embed\" our image onto a fixed field of pixels, then
+translating an image to the right is equal to moving the underlying set
+of pixels to the left.</p>
+<p>Evidence: Hold up a square object and rotate it to the right. Now,
+instead of rotating it to the right, twist your neck to the left (if you
+can).</p>
+<p>We'll prove translation equivariance of a CNN with this framework.</p>
+<p>First, we write the definition of convolution (technically this is
+correlation).</p>
+<div class="arithmatex">\[\begin{equation}
+    (f * \psi)(x) = \sum_{y \in \mathbb{Z}^2} \sum_{k = 1}^K f_k(y) \psi_k(y - x)
+\end{equation}\]</div>
+<p>Here, <span class="arithmatex">\(K\)</span> is the number of channels so we can take it to be <span class="arithmatex">\(1\)</span>.</p>
+<p>We have an image <span class="arithmatex">\(f\)</span> which is being convolved with a filter <span class="arithmatex">\(\psi\)</span> to
+get a activation map. We want to show that correlation is
+translation-equivariant, i.e.</p>
+<div class="arithmatex">\[\begin{equation}
+    (L_tf) * \psi = L_t(f * \psi)
+\end{equation}\]</div>
+<p>The LHS is translate <span class="arithmatex">\(f\)</span>, the image by <span class="arithmatex">\(t\)</span> and convolve with <span class="arithmatex">\(\psi\)</span>. The
+RHS is convolve <span class="arithmatex">\(f\)</span> with <span class="arithmatex">\(\psi\)</span> and translate it by <span class="arithmatex">\(t\)</span>.</p>
+<p>First, we can re-write a convolution with the substitution <span class="arithmatex">\(y \to x + y\)</span>
+$<span class="arithmatex">\(\begin{align*}
+    (f * \psi)(x) &amp;= \sum_{y} f(y) \psi(y - x) \\
+    &amp;= \sum_y f(x + y) \psi(y)
+\end{align*}\)</span>$</p>
+<p>Now, we can write out our equations directly. $<span class="arithmatex">\(\begin{align*}
+    ((L_t f) * \psi)(x) &amp;= ((f \circ t^{-1}) * \psi)(x) \\
+    &amp;= \sum_{y} f(t^{-1}(x + y) \psi(y) \\
+    &amp;= \sum_y f(x + y - t) \psi(y)
+\end{align*}\)</span>$</p>
+<p>Next, we can write out:</p>
+<div class="arithmatex">\[\begin{align*}
+    (L_t(f * \psi))(x) &amp;= (f * \psi)(x - t) \\
+    &amp;= \sum_{y} f((x - t) + y) \psi(y) \\
+    &amp;= \sum_{y} f(x + y - t) \psi(y)
+\end{align*}\]</div>
+<p>These are equal so we're done.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 15, 2026 01:01:17 UTC">2026-12-15</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Created">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 15, 2026 01:01:17 UTC">2026-12-15</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/nav-toggle.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
