@@ -1,4 +1,4 @@
-site_name: ML Notes
+site_name: Notes
 site_url: https://alexali04.github.io/notes/
 theme:
   name: material
@@ -37,8 +37,8 @@ extra_css:
   - stylesheets/extra.css
 
 hooks:
-  - docs/hooks/number_admonitions.py
-  - docs/hooks/bibtex_citations.py
+  - hooks/number_admonitions.py
+  - hooks/bibtex_citations.py
 
 plugins:
   - search

@@ -2,7 +2,7 @@
 
 Statistics is the practice of drawing inferences from data.
 
-![Figure 1 in Larry Wasserman's "All of Statistics"](../../images/wasserman_fig1.png)
+![Figure 1 in Larry Wasserman's "All of Statistics"](../../../images/wasserman_fig1.png)
 
 In probability, we learn about various probability distributions. In the statistical inference setting, we are blind to the distribution, its family and its parameters. With a finite sample of data, we are frequently doing one of several things:
 

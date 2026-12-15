@@ -6,7 +6,7 @@ The relationship between the teacher and student is that the teachers' weights a
 
 ## BYOL
 
-![](../../images/byol.png)
+![](../../../images/byol.png)
 
 **Bootstrap Your Own Latent (BYOL)** defines
 
@@ -51,7 +51,7 @@ Some of these crops cover a small region but others are of high resolution. Call
 For each view, compute representation $y_i^{(j)} = f_{\theta}(x_i^{(j)})$ and projections $z_i^{(j)} = g_{\phi}(y_i^{(j)})$. The teacher computes target projections $\bar{z}_i^{(j)} = g_{\bar{\phi}}(f_{\bar{\theta}}(x_i^{(j)}))$ for global views $j \in M_i$.
 
 
-![](../../images/dino.png)
+![](../../../images/dino.png)
 
 The DINO paper discovers two forms of collapse - the computed probability distribution is uniform or one input dimension always dominates.
 
@@ -101,4 +101,4 @@ The teacher only ever sees "global crops" while the student sees both global and
 
     where $\text{sg}(\cdot)$ means stop-gradient.
 
-![](../../images/sim_siam.png)
+![](../../../images/sim_siam.png)

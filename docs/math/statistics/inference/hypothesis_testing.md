@@ -61,7 +61,7 @@ A Bayesian hypothesis tester can choose to accept $H_0$ as true if $P(\theta \in
 !!! info "Definition: Errors"
     Recall that accepting $H_1$ typically connotes accepting that a treatment had some "positive" effect, not necessarily in the normative sense but in the sense that it did *something*. A **false positive** (Type I Error) corresponds to rejecting $H_0$ when $H_0$ is true and a **false negative** (Type II Error) corresponds to "accepting" $H_0$ when $H_1$ is true.
 
-![Error Types](../../images/decision_matrix.png)
+![Error Types](../../../images/decision_matrix.png)
 
 Suppose $R$ represents the rejection region of a test (rejection of the null). For $\theta \in \Theta_0$, the probability of a false positive (Type I Error) is $P_{\theta}(\mathbf{X} \in R)$. For $\theta \in \Theta_0^C$, the probability of a false negative (Type II Error) is $P_{\theta}(\mathbf{X} \in R^C) = 1 - P_{\theta}(\mathbf{X} \in R)$.
 
@@ -81,7 +81,7 @@ The level $\alpha$ is essentially the tolerance that we have for a Type 1 Error 
 
 The accepted false positive tolerance rate defines the rejection region, bounded by various critical values $c$. Then, the *statistical power* of a test is the probability that the test statistic exceeds $c$ when $\theta \in \Theta_0^C$.
 
-![Statistical Power - Wikipedia](../../images/wikiped.png)
+![Statistical Power - Wikipedia](../../../images/wikiped.png)
 
 So in short:
 

@@ -2,4 +2,4 @@
 *.DS_Store
 .vscode/.venv/
 .vscode/
-docs/hooks/__pycache__/
+hooks/__pycache__/

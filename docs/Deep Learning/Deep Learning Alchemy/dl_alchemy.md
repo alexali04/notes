@@ -49,7 +49,7 @@ where $\eta$ is the learning-rate - essentially, how large of a step do we take 
 
 *Warmup* starts with small updates and increases scale early in training. *Decay* decreases it later.
 
-![](../images/warmup_decay.png)
+![](../../images/warmup_decay.png)
 
 More advanced optimization methods (SGD with Momentum, AdamW) seek to stabilize gradient-based training (i.e. keeping running direction from past gradients or normalizing moment-estimates for the gradients).
 

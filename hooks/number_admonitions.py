@@ -127,8 +127,8 @@ def on_page_markdown(markdown, page, config, files):
     return '\n'.join(out)
 
 def on_page_content(html, page, config, files):
-    """Prefix the nav/tab title with the chapter number: 'Symmetry' -> '6. Symmetry'."""
+    """Prefix the nav/tab title with the chapter number: 'Symmetry' -> '6 - Symmetry'."""
     chapter = page.meta.get('chapter')
     if chapter is not None and page.title:
-        page.title = f'{chapter}. {page.title}'
+        page.title = f'{chapter} - {page.title}'
     return html
