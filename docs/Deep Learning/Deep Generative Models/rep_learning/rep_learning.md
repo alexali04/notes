@@ -1,13 +1,5 @@
 # Representations
 
-We reference:
-
-https://arxiv.org/pdf/2308.11455 [survey]
-
-https://arxiv.org/pdf/1206.5538 [bengio]
-
-https://introml.mit.edu/notes/representation.html
-
 [TOC]
 
 
@@ -43,5 +35,15 @@ The original Bengio survey propopses many more criteria - smoothness (requiring 
 
     Even if the task is facial recognition of cats, humans don't reason about every pixel but rather specific features - ears, noses, whiskers, etc. It is generally believed that we are able to describe the data using far fewer features than is present in recorded form.
 
+## References
 
+- Uelwer, T., Robine, J., Wagner, S. S., Höftmann, M., Upschulte, E., Konietzny, S., Behrendt, M., & Harmeling, S. (2023). *A Survey on Self-Supervised Representation Learning*. arXiv:2308.11455. https://arxiv.org/abs/2308.11455 — primary source for notation and structure of this section.
+- Bengio, Y., Courville, A., & Vincent, P. (2013). *Representation Learning: A Review and New Perspectives*. IEEE TPAMI. arXiv:1206.5538. https://arxiv.org/abs/1206.5538
+- MIT 6.390 Introduction to Machine Learning — Representation Learning notes. https://introml.mit.edu/notes/representation.html
+- Balestriero, R., Ibrahim, M., Sobal, V., et al. (2023). *A Cookbook of Self-Supervised Learning*. arXiv:2304.12210. https://arxiv.org/abs/2304.12210 — practical companion survey (training tricks, collapse, projectors).
 
+On disentanglement / superposition:
+
+- Anthropic (2023). *Superposition, Memorization, and Double Descent*. https://transformer-circuits.pub/2023/toy-double-descent/index.html
+- Goodfire. *Neurons as an Interpretable Basis*. https://www.goodfire.com/research/neurons-as-an-interpretable-basis/paper.pdf
+- Kumar, A., Clune, J., Lehman, J., & Stanley, K. O. (2025). *Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis*. arXiv:2505.11581. https://arxiv.org/abs/2505.11581

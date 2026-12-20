@@ -102,3 +102,10 @@ The teacher only ever sees "global crops" while the student sees both global and
     where $\text{sg}(\cdot)$ means stop-gradient.
 
 ![](../../../images/sim_siam.png)
+
+## References
+
+- Uelwer, T., Robine, J., Wagner, S. S., Höftmann, M., Upschulte, E., Konietzny, S., Behrendt, M., & Harmeling, S. (2023). *A Survey on Self-Supervised Representation Learning*. arXiv:2308.11455. https://arxiv.org/abs/2308.11455 — primary source for notation and structure of this section.
+- Grill, J.-B., Strub, F., Altché, F., et al. (2020). *Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning* (BYOL). NeurIPS. arXiv:2006.07733. https://arxiv.org/abs/2006.07733
+- Caron, M., Touvron, H., Misra, I., Jégou, H., Mairal, J., Bojanowski, P., & Joulin, A. (2021). *Emerging Properties in Self-Supervised Vision Transformers* (DINO). ICCV. arXiv:2104.14294. https://arxiv.org/abs/2104.14294
+- Chen, X., & He, K. (2021). *Exploring Simple Siamese Representation Learning* (SimSiam). CVPR. arXiv:2011.10566. https://arxiv.org/abs/2011.10566

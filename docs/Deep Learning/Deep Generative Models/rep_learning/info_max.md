@@ -150,3 +150,12 @@ where $1_{nm}^T$ is a all-ones vector with $nm$ entries and $W_Z$ is the *Choles
 $$
 \mathcal{L}_{\phi, \theta}^{\text{WMSE}} = \frac{1}{n} \sum_{i = 1}^n \frac{2}{m(m - 1)} \sum_{j = 1}^m \sum_{k = j + 1}^m d_{\text{nse}}(\tilde{z}_i^{(j)}, \tilde{z}_i^{(k)})
 $$
+
+## References
+
+- Uelwer, T., Robine, J., Wagner, S. S., Höftmann, M., Upschulte, E., Konietzny, S., Behrendt, M., & Harmeling, S. (2023). *A Survey on Self-Supervised Representation Learning*. arXiv:2308.11455. https://arxiv.org/abs/2308.11455 — primary source for notation and structure of this section.
+- Zbontar, J., Jing, L., Misra, I., LeCun, Y., & Deny, S. (2021). *Barlow Twins: Self-Supervised Learning via Redundancy Reduction*. ICML. arXiv:2103.03230. https://arxiv.org/abs/2103.03230
+- Bardes, A., Ponce, J., & LeCun, Y. (2022). *VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning*. ICLR. arXiv:2105.04906. https://arxiv.org/abs/2105.04906
+- Ermolov, A., Siarohin, A., Sangineto, E., & Sebe, N. (2021). *Whitening for Self-Supervised Representation Learning* (W-MSE). ICML. arXiv:2007.06346. https://arxiv.org/abs/2007.06346
+- Bordes, F., Balestriero, R., Garrido, Q., Bardes, A., & Vincent, P. (2023). *Guillotine Regularization: Why Removing Layers Is Needed to Improve Generalization in Self-Supervised Learning*. TMLR. arXiv:2206.13378. https://arxiv.org/abs/2206.13378
+- Balestriero, R., et al. (2023). *A Cookbook of Self-Supervised Learning*. arXiv:2304.12210. https://arxiv.org/abs/2304.12210
