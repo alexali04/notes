@@ -155,10 +155,6 @@ h4::before {
 .md-source-file { display: none; }
 .page-dates { font-size: .7rem; color: var(--md-default-fg-color--light); margin-bottom: .8rem; }
 
-body.nav-hidden .md-sidebar--primary {
-  display: none;
-}
-
 body.toc-hidden .md-sidebar--secondary {
   display: none;
 }
@@ -176,13 +172,7 @@ body.toc-hidden .md-sidebar--secondary {
   font-size: 0.7rem;
 }
 
-.nav-toggle--left  { left: 0.4rem; }
 .nav-toggle--right { right: 0.4rem; }
-
-/* left nav moves into the drawer on small screens */
-@media screen and (max-width: 76.1875em) {
-  .nav-toggle--left { display: none; }
-}
 
 /* right TOC is already hidden on narrower screens */
 @media screen and (max-width: 59.9844em) {
@@ -208,13 +198,16 @@ body.toc-hidden .md-sidebar--secondary {
 .md-typeset .red { color: #E5534B; }
 .md-typeset .blu { color: #4A9EFF; }
 
-/* Sidebar shows only the current course: hide other top-level sections
-   (keeping Home, the first item), and inside an area like Math, hide the
-   other courses. Folders of loose pages (misc) keep all their pages. */
-.md-nav--primary > .md-nav__list > .md-nav__item:not(.md-nav__item--active):not(:first-child),
-.md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list:has(> .md-nav__item--nested) > .md-nav__item:not(.md-nav__item--active) {
+/* No site nav: the homepage and course overview pages link to everything,
+   and prev/next buttons in the footer move through a course. */
+.md-sidebar--primary,
+.md-header__button[for="__drawer"] {
   display: none;
 }
+
+.course-path { font-size: .7rem; margin-bottom: .2rem; color: var(--md-default-fg-color--light); }
+.course-path a { color: inherit; }
+.course-path a:hover { color: var(--md-accent-fg-color); }
 
 /* Course status badges on the homepage: [Course](path.md){ .complete } */
 .md-typeset a.complete::after,

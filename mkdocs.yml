@@ -3,6 +3,8 @@ site_url: https://alexali04.github.io/notes/
 theme:
   name: material
   custom_dir: overrides
+  features:
+    - navigation.footer
   palette:
     - scheme: slate
       toggle:
@@ -39,6 +41,7 @@ extra_css:
 hooks:
   - hooks/number_admonitions.py
   - hooks/bibtex_citations.py
+  - hooks/course_pages.py
 
 plugins:
   - search

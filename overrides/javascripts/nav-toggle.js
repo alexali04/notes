@@ -1,8 +1,7 @@
-// Collapse buttons for the left site nav and the right TOC.
+// Collapse button for the right TOC.
 // State persists across pages via localStorage.
 document$.subscribe(function () {
   const toggles = [
-    { cls: "nav-toggle--left",  key: "navHidden", bodyCls: "nav-hidden", open: "‹", closed: "›" },
     { cls: "nav-toggle--right", key: "tocHidden", bodyCls: "toc-hidden", open: "›", closed: "‹" },
   ];
 

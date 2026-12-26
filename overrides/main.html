@@ -13,6 +13,16 @@
   {% endif %}
 {% endblock %}
 {% block content %}
+  {% if page.meta.course_title %}
+    <div class="course-path">
+      <a href="{{ nav.homepage.url | url }}">Notes</a> /
+      {% if page.meta.course_url and page.url != page.meta.course_url -%}
+        <a href="{{ page.meta.course_url | url }}">{{ page.meta.course_title }}</a>
+      {%- else -%}
+        {{ page.meta.course_title }}
+      {%- endif %}
+    </div>
+  {% endif %}
   {% if page.meta.git_creation_date_localized %}
     <div class="page-dates">
       Created {{ page.meta.git_creation_date_localized }}

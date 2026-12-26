@@ -9,22 +9,22 @@ numbering: false
 
 ## Computer Science
 
-- [Computability](Computer%20Science/Computation%20Theory/computability.md){ .not-started }
-- [Programming Languages](Computer%20Science/Programming%20Languages/lambda_calculus.md){ .in-progress }
+- [Computability](Computer%20Science/Computation%20Theory/index.md){ .not-started }
+- [Programming Languages](Computer%20Science/Programming%20Languages/index.md){ .in-progress }
 
 ## Deep Learning
 
-- [Deep Generative Models](Deep%20Learning/Deep%20Generative%20Models/intro/overview.md){ .complete }
+- [Deep Generative Models](Deep%20Learning/Deep%20Generative%20Models/index.md){ .complete }
 - [Deep Learning Alchemy](Deep%20Learning/Deep%20Learning%20Alchemy/dl_alchemy.md){ .in-progress }
-- [Machine Learning Compilation](Deep%20Learning/Machine%20Learning%20Compilation/tensor_program_abstraction/intro.md){ .in-progress }
+- [Machine Learning Compilation](Deep%20Learning/Machine%20Learning%20Compilation/index.md){ .in-progress }
 
 ## Math
 
 - [Math Background](Math/background.md)
-- [Abstract Algebra](Math/Abstract_Algebra/overview.md){ .in-progress }
+- [Abstract Algebra](Math/Abstract_Algebra/index.md){ .in-progress }
 - [Probability](Math/probability/distributions.md)
-- [Statistical Inference](Math/statistics/inference/overview.md)
-- [Stochastic Calculus](Math/Stochastic_Calculus/1_ito.md)
+- [Statistical Inference](Math/statistics/index.md)
+- [Stochastic Calculus](Math/Stochastic_Calculus/index.md)
 
 ## Misc
 
