@@ -28,10 +28,9 @@ numbering: false
 
 ## Misc
 
-- [Gated Delta-Network](misc/delta.md){ .complete }
 - [JEPA](misc/jepa.md){ .complete }
 - [Understanding Typicality](misc/typicality.md){ .complete }
-- [Fundamental Subspaces](Math/Linear_Algebra/subspaces.md)
+- [Fundamental Subspaces](Math/Linear_Algebra/subspaces.md){ .complete }
 - [Information Geometry](Math/Information_Geometry/fim.md)
 
 See also [alexali04.github.io](https://alexali04.github.io/).

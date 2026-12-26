@@ -6,3 +6,4 @@ hooks/__pycache__/
 # untracked notes, kept locally but left off the site
 docs/Math/statistics/bayesian/
 docs/Math/statistics/info_theory/
+docs/misc/delta.md
