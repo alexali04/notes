@@ -207,3 +207,27 @@ body.toc-hidden .md-sidebar--secondary {
 /* Colored prose text, matching the \red / \blu math macros: **ELBO**{.red} */
 .md-typeset .red { color: #E5534B; }
 .md-typeset .blu { color: #4A9EFF; }
+
+/* Sidebar shows only the current course: hide other top-level sections
+   (keeping Home, the first item), and inside an area like Math, hide the
+   other courses. Folders of loose pages (misc) keep all their pages. */
+.md-nav--primary > .md-nav__list > .md-nav__item:not(.md-nav__item--active):not(:first-child),
+.md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list:has(> .md-nav__item--nested) > .md-nav__item:not(.md-nav__item--active) {
+  display: none;
+}
+
+/* Course status badges on the homepage: [Course](path.md){ .complete } */
+.md-typeset a.complete::after,
+.md-typeset a.in-progress::after,
+.md-typeset a.not-started::after {
+  display: inline-block;
+  margin-left: .5em;
+  padding: 0 .4em;
+  border-radius: .2rem;
+  font-size: .7em;
+  vertical-align: middle;
+  color: #fff;
+}
+.md-typeset a.complete::after    { content: "complete";    background: #2e7d32; }
+.md-typeset a.in-progress::after { content: "in progress"; background: #b26a00; }
+.md-typeset a.not-started::after  { content: "not started"; background: #757575; }
